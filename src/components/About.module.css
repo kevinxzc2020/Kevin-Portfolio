@@ -17,20 +17,19 @@
 .avatarWrap {
   position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
 
 .avatar {
-  width: 260px;
-  height: 260px;
-  border-radius: 28px;
+  width: 400px;
+  max-width: 100%;
+  border-radius: 36px;
   background: linear-gradient(145deg, var(--accent1), var(--accent2));
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 47, 167, 0.22);
+  line-height: 0;
 }
 
 .initial {
@@ -61,21 +60,26 @@
 }
 
 .badge {
-  position: absolute;
-  bottom: -18px;
-  right: -18px;
+  margin-top: 22px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 16px;
-  font-size: 0.75rem;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--accent1);
   white-space: nowrap;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  box-shadow: 0 6px 24px rgba(0, 47, 167, 0.10);
+  gap: 10px;
+  box-shadow: 0 8px 28px rgba(0, 47, 167, 0.12);
+  letter-spacing: 0.2px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 47, 167, 0.16);
 }
 
 .caption {
@@ -90,10 +94,10 @@
 }
 
 .badgeDot {
-  width: 7px; height: 7px;
+  width: 8px; height: 8px;
   border-radius: 50%;
   background: #22c55e;
-  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -247,7 +251,7 @@
 }
 
 @media (max-width: 768px) {
-  .avatar { width: 200px; height: 200px; }
-  .initial { font-size: 6.5rem; }
+  .avatar { width: 300px; border-radius: 30px; }
+  .initial { font-size: 7.5rem; }
   .stats { grid-template-columns: 1fr 1fr; }
 }

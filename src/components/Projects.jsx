@@ -11,6 +11,28 @@ const professional = {
   github: null,
 }
 
+const independent = {
+  num: '◆',
+  tags: ['Next.js 14', 'TypeScript', 'Tailwind', 'Supabase', 'Web Push', 'Vercel'],
+  title: 'Clocodile',
+  role: 'Solo Developer & Owner-operator · 2026 – Present',
+  award: 'Live in Production',
+  desc: 'A full-stack booking platform for a US-based private car service — owned and operated by me, end-to-end. Built solo on Next.js 14 (App Router) + TypeScript + Supabase: bookings, driver applications, and customer reviews, with hand-built tri-lingual i18n (zh / zh-Hant / en), web-push notifications via Service Worker + VAPID for new-order alerts, and an HTTP Basic Auth–protected admin dashboard with full CRUD, status filters, and 30s polling refresh.',
+  website: 'https://clocoexp.com',
+  github: null,
+}
+
+const inProgress = {
+  num: '⚙',
+  tags: ['React', 'Node.js', 'Supabase', 'Claude API', 'OpenAI API', 'Gemini API', 'Stripe', 'CloudConvert'],
+  title: 'BetterResume',
+  role: 'Solo project · Pre-launch · 2026',
+  award: 'Currently Building',
+  desc: 'A resume optimization platform that puts Claude, GPT, and Gemini side-by-side to review and improve a resume against a target job description. Features tiered access (Guest / Free / VIP Pro), an application tracker with status analytics, and a "deep mode" that cycles the three models through multiple cross-checking rounds until they converge on a recommendation. Building solo — pre-launch, no public URL yet.',
+  website: null,
+  github: null,
+}
+
 const featured = {
   tags: ['React 19', 'Node.js / Express 5', 'MongoDB', 'Stripe', 'Socket.IO', 'Claude AI', 'Cloudinary'],
   title: 'SenYu',
@@ -65,7 +87,8 @@ export default function Projects() {
         <div className="section-label">What I&apos;ve shipped</div>
         <h2 className="section-title">Projects</h2>
         <p className="section-desc">
-          One independent product I&apos;m building end-to-end, one production site I shipped for my employer,
+          One independent product live in production, one side platform I built and operate myself,
+          one corporate site I shipped for my employer, one new product currently in development,
           and team projects from UCF.
         </p>
       </div>
@@ -113,14 +136,43 @@ export default function Projects() {
         <div className={styles.featuredDeco2} />
       </div>
 
+      {/* ── Independent Solo Work ── */}
+      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.10s' }}>
+        Independent Side Project
+      </div>
+      <div className={styles.grid} style={{ gridTemplateColumns: '1fr', marginBottom: '40px' }}>
+        <div
+          className={`${styles.card} reveal`}
+          style={{ transitionDelay: '0.12s' }}
+        >
+          <div className={styles.cardTop}>
+            <span className={styles.num}>{independent.num}</span>
+            <div className={styles.cardTags}>
+              {independent.tags.map(t => (
+                <span key={t} className="tag">{t}</span>
+              ))}
+            </div>
+          </div>
+          <h3 className={styles.cardTitle}>{independent.title}</h3>
+          {independent.award && (
+            <span className={styles.award}>✦ {independent.award}</span>
+          )}
+          <p className={styles.cardRole}>{independent.role}</p>
+          <p className={styles.cardDesc}>{independent.desc}</p>
+          <a href={independent.website} target="_blank" rel="noreferrer" className={styles.cardLink}>
+            Visit Site →
+          </a>
+        </div>
+      </div>
+
       {/* ── Professional / Client Work ── */}
-      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.12s' }}>
+      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.14s' }}>
         Professional Work
       </div>
       <div className={styles.grid} style={{ gridTemplateColumns: '1fr', marginBottom: '40px' }}>
         <div
           className={`${styles.card} reveal`}
-          style={{ transitionDelay: '0.15s' }}
+          style={{ transitionDelay: '0.16s' }}
         >
           <div className={styles.cardTop}>
             <span className={styles.num}>{professional.num}</span>
@@ -142,8 +194,37 @@ export default function Projects() {
         </div>
       </div>
 
+      {/* ── In Development ── */}
+      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.16s' }}>
+        Currently Building
+      </div>
+      <div className={styles.grid} style={{ gridTemplateColumns: '1fr', marginBottom: '40px' }}>
+        <div
+          className={`${styles.card} reveal`}
+          style={{ transitionDelay: '0.18s' }}
+        >
+          <div className={styles.cardTop}>
+            <span className={styles.num}>{inProgress.num}</span>
+            <div className={styles.cardTags}>
+              {inProgress.tags.map(t => (
+                <span key={t} className="tag">{t}</span>
+              ))}
+            </div>
+          </div>
+          <h3 className={styles.cardTitle}>{inProgress.title}</h3>
+          {inProgress.award && (
+            <span className={styles.award}>✦ {inProgress.award}</span>
+          )}
+          <p className={styles.cardRole}>{inProgress.role}</p>
+          <p className={styles.cardDesc}>{inProgress.desc}</p>
+          <span className={styles.cardLink} style={{ color: '#9ca3af', cursor: 'default' }}>
+            Coming Soon
+          </span>
+        </div>
+      </div>
+
       {/* ── Academic Projects ── */}
-      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.18s' }}>
+      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.22s' }}>
         University Projects
       </div>
       <div className={styles.grid}>

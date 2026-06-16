@@ -2,7 +2,7 @@ import styles from './About.module.css'
 
 const stats = [
   { num: '3', label: 'Apps Built', emoji: '📱' },
-  { num: 'FL', label: 'Based in Orlando', emoji: '📍' },
+  { num: 'Orlando', label: 'Based in Florida', emoji: '📍' },
   { num: 'UCF', label: "CS Graduate '22", emoji: '🎓' },
 ]
 
@@ -59,7 +59,18 @@ export default function About() {
         {/* Avatar */}
         <div className={`${styles.avatarWrap} reveal`}>
           <div className={styles.avatar}>
-            <span className={styles.initial}>K</span>
+            <img
+              src="/kevin.png"
+              alt="Kevin Xu"
+              style={{
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                borderRadius: 'inherit',
+                position: 'relative',
+                zIndex: 1,
+              }}
+            />
             <div className={styles.avatarDeco1} />
             <div className={styles.avatarDeco2} />
           </div>
@@ -67,9 +78,6 @@ export default function About() {
             <span className={styles.badgeDot} />
             Open to opportunities
           </div>
-          <p className={styles.caption}>
-            Haven&apos;t had the chance to take a proper headshot yet — coming soon!
-          </p>
         </div>
 
         {/* Text */}
@@ -92,7 +100,12 @@ export default function About() {
           <div className={styles.stats}>
             {stats.map(s => (
               <div key={s.label} className={styles.statCard}>
-                <div className={styles.statNum}>{s.num}</div>
+                <div
+                  className={styles.statNum}
+                  style={s.num.length > 3 ? { fontSize: '1.3rem' } : undefined}
+                >
+                  {s.num}
+                </div>
                 <div className={styles.statLabel}>{s.label}</div>
               </div>
             ))}
