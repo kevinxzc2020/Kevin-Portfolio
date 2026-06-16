@@ -36,6 +36,10 @@ export default function Hero() {
           href="/Kevin_Xu_Resume.pdf"
           download="Kevin_Xu_Resume.pdf"
           className="btn btn-ghost"
+          onClick={() => {
+            // Fire-and-forget tracking ping (don't block the download)
+            fetch('/api/track-resume', { method: 'POST', keepalive: true }).catch(() => {})
+          }}
         >
           Resume ↓
         </a>

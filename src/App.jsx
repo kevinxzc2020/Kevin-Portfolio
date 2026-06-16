@@ -11,6 +11,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import CursorGlow from './components/CursorGlow'
+import DownloadStats from './components/DownloadStats'
 
 function App() {
   // Scroll reveal
@@ -47,6 +48,7 @@ function App() {
       </main>
       <Footer />
       <ScrollToTop />
+      <DownloadStats />
     </>
   )
 }
