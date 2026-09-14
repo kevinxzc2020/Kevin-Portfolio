@@ -10,7 +10,7 @@
 
 /* ── Timeline ── */
 .timeline {
-  max-width: 760px;
+  max-width: var(--max-content);
   margin: 0 auto;
 }
 
@@ -111,7 +111,7 @@
 
 .badgeCurrent {
   background: rgba(0, 47, 167, 0.08);
-  color: var(--accent1);
+  color: var(--accent-text);
   border-color: rgba(0, 47, 167, 0.2);
 }
 
@@ -146,7 +146,7 @@
 
 .company {
   font-size: 0.82rem;
-  color: var(--accent1);
+  color: var(--accent-text);
   font-weight: 600;
   margin-bottom: 8px;
   letter-spacing: 0.1px;
@@ -157,6 +157,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  max-width: 88ch;
 }
 
 .bullet {
@@ -171,7 +172,7 @@
   content: '–';
   position: absolute;
   left: 0;
-  color: var(--accent1);
+  color: var(--accent-text);
   opacity: 0.45;
   font-weight: 700;
 }

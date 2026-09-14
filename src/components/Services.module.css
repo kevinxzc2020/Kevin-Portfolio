@@ -4,23 +4,21 @@
 }
 
 .header {
-  max-width: 860px;
-  margin: 0 auto 48px;
-  text-align: center;
+  max-width: var(--max-content);
+  margin: 0 auto;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  max-width: 860px;
+  max-width: var(--max-content);
   margin: 0 auto;
 }
 
 @media (max-width: 700px) {
   .grid {
     grid-template-columns: 1fr;
-    max-width: 520px;
   }
 }
 
@@ -80,7 +78,7 @@
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 2px;
-  color: var(--accent1);
+  color: var(--accent-text);
   opacity: 0.4;
   text-transform: uppercase;
 }
@@ -127,7 +125,7 @@
 }
 
 .check {
-  color: var(--accent1);
+  color: var(--accent-text);
   font-weight: 700;
   font-size: 0.78rem;
   flex-shrink: 0;
@@ -142,7 +140,7 @@
   gap: 12px;
   padding-top: 18px;
   border-top: 1px solid var(--border);
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .price {
@@ -156,7 +154,7 @@
 .cta {
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--accent1);
+  color: var(--accent-text);
   padding: 7px 14px;
   border: 1.5px solid rgba(0, 47, 167, 0.25);
   border-radius: 99px;
@@ -182,9 +180,9 @@
 
 /* ── Bottom note ── */
 .note {
-  max-width: 860px;
+  max-width: var(--max-content);
   margin: 28px auto 0;
-  text-align: center;
+  text-align: left;
   font-size: 0.82rem;
   color: var(--muted);
 }

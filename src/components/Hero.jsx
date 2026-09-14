@@ -19,12 +19,12 @@ export default function Hero() {
 
       {/* One-liner that says something real */}
       <p className={styles.sub}>
-        UCF CS grad, based in Orlando. Currently building{' '}
+        Full-stack engineer at National Supplys Co., based in Orlando.
+        I also build and maintain{' '}
         <a href="https://senyubadminton.com" target="_blank" rel="noreferrer" className={styles.inlineLink}>
           SenYu
         </a>
         {' '}— a C2C marketplace for high-end badminton gear.
-        I turn Figma files into production apps that actually ship.
       </p>
 
       <div className={styles.cta}>

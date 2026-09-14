@@ -22,14 +22,14 @@
   font-size: 1.2rem;
   font-weight: 900;
   letter-spacing: -0.5px;
-  color: var(--accent1);
+  color: var(--accent-text);
   cursor: pointer;
   user-select: none;
 }
 
 .links {
   display: flex;
-  gap: 40px;
+  gap: clamp(16px, 2.4vw, 32px);
   list-style: none;
 }
 
@@ -53,7 +53,7 @@
 }
 
 .link:hover,
-.link.active { color: var(--accent1); }
+.link.active { color: var(--accent-text); }
 .link:hover::after,
 .link.active::after { width: 100%; }
 
@@ -82,7 +82,7 @@
 
 .themeBtn:hover {
   border-color: var(--accent1);
-  color: var(--accent1);
+  color: var(--accent-text);
   background: rgba(0, 47, 167, 0.06);
 }
 
@@ -152,11 +152,13 @@
   padding: 90px 32px 40px;
   gap: 8px;
   transform: translateX(100%);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
 }
 
 .mobileMenuOpen {
   transform: translateX(0);
+  visibility: visible;
 }
 
 .mobileLink {
@@ -171,9 +173,9 @@
 
 .mobileLink:last-child { border-bottom: none; }
 .mobileLink:hover,
-.mobileLink.mobileLinkActive { color: var(--accent1); }
+.mobileLink.mobileLinkActive { color: var(--accent-text); }
 
-@media (max-width: 480px) {
+@media (max-width: 960px) {
   .links { display: none; }
   .hamburger { display: flex; }
   .overlay { display: block; pointer-events: none; }

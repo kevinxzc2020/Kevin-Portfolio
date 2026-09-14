@@ -1,6 +1,11 @@
 .section {
-  background: var(--bg);
+  background: var(--bg2);
   padding: var(--section-v) var(--side-pad);
+}
+
+.header {
+  max-width: var(--max-content);
+  margin: 0 auto;
 }
 
 /* ── Two-column layout ── */
@@ -53,7 +58,7 @@
 }
 
 .cardSub {
-  opacity: 0.55;
+  opacity: 0.8;
   font-size: 0.85rem;
   position: relative;
   margin-bottom: 0;
@@ -62,7 +67,7 @@
 
 .links {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 24px;
   position: relative;
@@ -70,6 +75,7 @@
 
 .linkBtn {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 3px;
   padding: 12px 14px;
@@ -107,7 +113,7 @@
 
 .linkSub {
   font-size: 0.67rem;
-  opacity: 0.5;
+  opacity: 0.8;
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
@@ -207,12 +213,12 @@
 @media (max-width: 860px) {
   .layout { grid-template-columns: 1fr; }
   .card { height: auto; }
-  .links { grid-template-columns: repeat(3, 1fr); }
+  .links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 500px) {
   .form { padding: 24px 20px; }
   .card { padding: 28px 24px; }
   .formRow { grid-template-columns: 1fr; }
-  .links { grid-template-columns: repeat(2, 1fr); }
+  .links { grid-template-columns: 1fr; }
 }

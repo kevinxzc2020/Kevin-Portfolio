@@ -1,7 +1,7 @@
 import styles from './About.module.css'
 
 const stats = [
-  { num: '3', label: 'Apps Built', emoji: '📱' },
+  { num: 'Web + Mobile', label: 'Development Focus', emoji: '📱' },
   { num: 'Orlando', label: 'Based in Florida', emoji: '📍' },
   { num: 'UCF', label: "CS Graduate '22", emoji: '🎓' },
 ]
@@ -88,13 +88,14 @@ export default function About() {
           </h2>
           <p className={styles.bio}>
             I&apos;m <strong>Zhichen (Kevin) Xu</strong> — a full-stack developer
-            based in Orlando, FL. I studied Computer Science at UCF and build with
-            the MERN stack: React, Node.js, Express, and MongoDB.
+            based in Orlando, FL. I studied Computer Science at UCF and now work
+            as a Junior Software Engineer at National Supplys Co., building
+            e-commerce software and mobile applications.
           </p>
           <p className={styles.bio}>
-            From facial recognition apps to C2C marketplaces, I like taking a product
-            from idea to something real people can use — working across UI, APIs,
-            database design, and integrations like Stripe and Claude AI.
+            Outside my company work, I continue developing SenYu and operate
+            Clocodile as a business. My work spans interfaces, APIs, databases,
+            payments, and the day-to-day needs of running a product.
           </p>
 
           <div className={styles.stats}>

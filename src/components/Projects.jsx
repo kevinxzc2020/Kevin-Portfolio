@@ -1,258 +1,175 @@
 import styles from './Projects.module.css'
 
-const professional = {
-  num: '★',
-  tags: ['Shopify', 'Liquid', 'HTML5', 'CSS3', 'JavaScript'],
-  title: '3H Pharmaceuticals Corporate Website',
-  role: 'Developer · 3H Pharmaceuticals · May 2026 – Present',
-  award: 'Live in Production',
-  desc: 'Built and shipped 3H Pharmaceuticals’ corporate website on Shopify — owned by the company; I served as the developer. Migrated their legacy Wix site to a fully custom Shopify storefront in roughly one week. Self-designed every page layout and shipped fully custom Liquid templates, with no third-party themes or apps installed.',
-  website: 'https://3h.life',
-  github: null,
-}
-
-const independent = {
-  num: '◆',
-  tags: ['Next.js 14', 'TypeScript', 'Tailwind', 'Supabase', 'Web Push', 'Vercel'],
-  title: 'Clocodile',
-  role: 'Solo Developer & Owner-operator · 2026 – Present',
-  award: 'Live in Production',
-  desc: 'A full-stack booking platform for a US-based private car service — owned and operated by me, end-to-end. Built solo on Next.js 14 (App Router) + TypeScript + Supabase: bookings, driver applications, and customer reviews, with hand-built tri-lingual i18n (zh / zh-Hant / en), web-push notifications via Service Worker + VAPID for new-order alerts, and an HTTP Basic Auth–protected admin dashboard with full CRUD, status filters, and 30s polling refresh.',
-  website: 'https://clocoexp.com',
-  github: null,
-}
-
-const inProgress = {
-  num: '⚙',
-  tags: ['React', 'Node.js', 'Supabase', 'Claude API', 'OpenAI API', 'Gemini API', 'Stripe', 'CloudConvert'],
-  title: 'BetterResume',
-  role: 'Solo project · Pre-launch · 2026',
-  award: 'Currently Building',
-  desc: 'A resume optimization platform that puts Claude, GPT, and Gemini side-by-side to review and improve a resume against a target job description. Features tiered access (Guest / Free / VIP Pro), an application tracker with status analytics, and a "deep mode" that cycles the three models through multiple cross-checking rounds until they converge on a recommendation. Building solo — pre-launch, no public URL yet.',
-  website: null,
-  github: null,
-}
-
-const featured = {
-  tags: ['React 19', 'Node.js / Express 5', 'MongoDB', 'Stripe', 'Socket.IO', 'Claude AI', 'Cloudinary'],
-  title: 'SenYu',
-  subtitle: 'Peer-to-Peer Badminton Racket Marketplace',
-  role: 'Full-stack solo project · 2025–2026 · Production',
-  desc: 'A US-focused C2C marketplace for secondhand badminton rackets — designed and shipped solo, from database schema to payment infrastructure to admin tooling. The core challenge was modeling three fundamentally different trade flows (self-arranged, Stripe-managed, and physically inspected by the platform) inside one codebase, with correct payout logic under every edge case.',
-  highlights: [
-    'Three trade modes each with their own order states and confirmation rules — orders auto-confirm after a timer with no background jobs, checked lazily when the API reads the order',
-    'Four Stripe checkout paths: single item, cart, offer-based, and VIP subscription — VIP sellers receive a 50% platform fee rebate computed server-side at webhook time; platform fee is never set by the frontend',
-    '6 Claude-powered features (Anthropic Claude API): racket recommendations, listing quality scores (0–100), natural language search, negotiation hints, listing description generation, and dispute analysis for admin review',
-    'Real-time messaging via Socket.IO; dispute resolution triggers automatic Stripe refunds and re-lists the item; admin panel with 14 routes covering logistics, payouts, promo codes, user management, and live site settings',
-  ],
-  scale: '53 frontend pages · 22 API route files · 15 database models · bilingual EN / 中文',
-  website: 'https://senyubadminton.com',
-  github: null,
-}
+const professional = [
+  {
+    company: 'National Supplys Co.',
+    title: 'E-commerce Platform',
+    contribution: 'Full-stack development',
+    status: 'In development',
+    tags: ['Medusa', 'Node.js', 'TypeScript'],
+    highlights: [
+      'Developing customer-facing account, authentication, membership, and related user workflows.',
+      'Building and extending a custom e-commerce administration platform using Medusa, Node.js, and TypeScript, with workflows and management features inspired by Shopify.',
+      'Developing backend functionality, data models, APIs, and business workflows to support the company’s commerce operations.',
+    ],
+  },
+  {
+    company: 'National Supplys Co.',
+    title: 'EvoCoat Mobile App',
+    contribution: 'Mobile development',
+    tags: ['Flutter', 'Dart', 'Codemagic', 'TestFlight', 'App Store Connect'],
+    highlights: [
+      'Developed a cross-platform mobile application using Flutter and Dart, recreating the functionality of EvoCoat’s existing web platform for a mobile-first experience.',
+      'Rebuilt core workflows including OEM/Fleet color search, formula management, toner pricing, mixing calculations, printing and label generation, account settings, and session management.',
+      'Integrated the mobile application with the company’s existing internal business data infrastructure.',
+      'Configured iOS build, testing, and distribution workflows through Codemagic, TestFlight, and App Store Connect.',
+    ],
+  },
+  {
+    company: '3H Pharmaceuticals',
+    title: 'Corporate Website',
+    contribution: 'Website development · May–Aug 2026',
+    status: 'Live website',
+    tags: ['Shopify', 'Liquid', 'HTML5', 'CSS3', 'JavaScript'],
+    desc: 'Built and launched 3H Pharmaceuticals’ corporate website on Shopify, migrating the company’s legacy Wix site. I designed the page layouts and built custom Liquid templates without third-party themes or apps. The website remains live and is operated by the company.',
+    website: 'https://3h.life',
+  },
+]
 
 const academic = [
   {
-    num: '01',
-    tags: ['Flutter', 'Android Studio', 'Figma'],
     title: 'Rostro Application',
-    role: 'Front End Developer · UCF Team Project · May–Dec 2022',
+    date: 'May–Dec 2022',
+    tags: ['Flutter', 'Android Studio', 'Figma'],
     award: 'Senior Design Semi-Finalist',
-    desc: 'Medical mobile app with facial recognition login. I built the Flutter frontend — converting Figma designs into UI components and animations, integrating the backend APIs our team provided, and testing across Android versions on Android Studio Emulator.',
+    desc: 'Built the Flutter frontend for a medical app with facial recognition login, translating Figma designs into interfaces and animations, integrating team-built APIs, and testing across Android versions.',
     github: 'https://github.com/Face-Recognition-App-SD/frontend-Mobile',
   },
   {
-    num: '02',
-    tags: ['ReactJS', 'CSS', 'Node.js'],
     title: 'HandyMan Application',
-    role: 'Front End Developer · UCF Team Project · Mar–May 2022',
-    award: null,
-    desc: 'Handyman service platform. I built the React frontend — login/email verification UI with inline validation and responsive layouts for desktop and mobile. Backend was handled by other team members.',
+    date: 'Mar–May 2022',
+    tags: ['ReactJS', 'CSS', 'Node.js'],
+    desc: 'Built the React frontend for a handyman service platform, including login, email verification, inline validation, and responsive layouts. Other team members handled the backend.',
     github: 'https://github.com/NaimShaqqou/HandyMan-COP4331',
   },
   {
-    num: '03',
-    tags: ['HTML5', 'CSS', 'JavaScript'],
     title: 'Contact Management App',
-    role: 'Front End Developer · UCF Team Project · Jan–Mar 2022',
-    award: null,
-    desc: 'Simple web app for managing contacts — built with plain HTML, CSS, and JavaScript. Implemented client-side form validation in JS; forms submitted to a team-built backend API via HTML form actions.',
+    date: 'Jan–Mar 2022',
+    tags: ['HTML5', 'CSS', 'JavaScript'],
+    desc: 'Created responsive pages and client-side form validation for a contact management app. Connected the forms to the team-built backend using HTML form actions.',
     github: 'https://github.com/MatthewMcK17/COP4331C-SmallProject',
   },
 ]
 
+function Tags({ items }) {
+  return (
+    <ul className={styles.tags} aria-label="Technologies">
+      {items.map(item => <li key={item}>{item}</li>)}
+    </ul>
+  )
+}
+
+function ProjectLink({ href, children }) {
+  return <a href={href} target="_blank" rel="noreferrer" className={styles.projectLink}>{children} <span aria-hidden="true">↗</span></a>
+}
+
 export default function Projects() {
   return (
     <section id="projects" className={styles.section}>
-      <div className={`${styles.header} reveal`}>
-        <div className="section-label">What I&apos;ve shipped</div>
-        <h2 className="section-title">Projects</h2>
-        <p className="section-desc">
-          One independent product live in production, one side platform I built and operate myself,
-          one corporate site I shipped for my employer, one new product currently in development,
-          and team projects from UCF.
-        </p>
-      </div>
-
-      {/* ── Featured: SenYu ── */}
-      <div className={`${styles.featured} reveal`} style={{ transitionDelay: '0.1s' }}>
-        <div className={styles.featuredInner}>
-          <div className={styles.featuredLeft}>
-            <div className={styles.featuredBadge}>
-              <span className={styles.liveDot} /> Building now
-            </div>
-            <div className={styles.featuredTags}>
-              {featured.tags.map(t => (
-                <span key={t} className={styles.featuredTag}>{t}</span>
-              ))}
-            </div>
-            <h3 className={styles.featuredTitle}>{featured.title}</h3>
-            <p className={styles.featuredSubtitle}>{featured.subtitle}</p>
-            <p className={styles.featuredRole}>{featured.role}</p>
-          </div>
-          <div className={styles.featuredRight}>
-            <p className={styles.featuredDesc}>{featured.desc}</p>
-
-            <ul className={styles.highlights}>
-              {featured.highlights.map((h, i) => (
-                <li key={i} className={styles.highlightItem}>{h}</li>
-              ))}
-            </ul>
-
-            <p className={styles.scale}>{featured.scale}</p>
-
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '28px' }}>
-              <a href={featured.website} target="_blank" rel="noreferrer" className={styles.featuredLink}>
-                Visit Site →
-              </a>
-              {featured.github && (
-                <a href={featured.github} target="_blank" rel="noreferrer" className={styles.featuredLink}>
-                  GitHub →
-                </a>
-              )}
-            </div>
-          </div>
+      <div className={styles.inner}>
+        <div className={`${styles.header} reveal`}>
+          <div className="section-label">Selected work</div>
+          <h2 className="section-title">Projects &amp; ventures</h2>
+          <p className="section-desc">Products I own, software I build at work, and the team projects that started it all.</p>
         </div>
-        <div className={styles.featuredDeco1} />
-        <div className={styles.featuredDeco2} />
-      </div>
 
-      {/* ── Independent Solo Work ── */}
-      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.10s' }}>
-        Independent Side Project
-      </div>
-      <div className={styles.grid} style={{ gridTemplateColumns: '1fr', marginBottom: '40px' }}>
-        <div
-          className={`${styles.card} reveal`}
-          style={{ transitionDelay: '0.12s' }}
-        >
-          <div className={styles.cardTop}>
-            <span className={styles.num}>{independent.num}</span>
-            <div className={styles.cardTags}>
-              {independent.tags.map(t => (
-                <span key={t} className="tag">{t}</span>
-              ))}
-            </div>
+        <div className={styles.group}>
+          <div className={`${styles.groupHeader} reveal`}>
+            <h3>Products &amp; businesses I own</h3>
+            <p>Ongoing product development and an operating business.</p>
           </div>
-          <h3 className={styles.cardTitle}>{independent.title}</h3>
-          {independent.award && (
-            <span className={styles.award}>✦ {independent.award}</span>
-          )}
-          <p className={styles.cardRole}>{independent.role}</p>
-          <p className={styles.cardDesc}>{independent.desc}</p>
-          <a href={independent.website} target="_blank" rel="noreferrer" className={styles.cardLink}>
-            Visit Site →
-          </a>
-        </div>
-      </div>
-
-      {/* ── Professional / Client Work ── */}
-      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.14s' }}>
-        Professional Work
-      </div>
-      <div className={styles.grid} style={{ gridTemplateColumns: '1fr', marginBottom: '40px' }}>
-        <div
-          className={`${styles.card} reveal`}
-          style={{ transitionDelay: '0.16s' }}
-        >
-          <div className={styles.cardTop}>
-            <span className={styles.num}>{professional.num}</span>
-            <div className={styles.cardTags}>
-              {professional.tags.map(t => (
-                <span key={t} className="tag">{t}</span>
-              ))}
-            </div>
-          </div>
-          <h3 className={styles.cardTitle}>{professional.title}</h3>
-          {professional.award && (
-            <span className={styles.award}>✦ {professional.award}</span>
-          )}
-          <p className={styles.cardRole}>{professional.role}</p>
-          <p className={styles.cardDesc}>{professional.desc}</p>
-          <a href={professional.website} target="_blank" rel="noreferrer" className={styles.cardLink}>
-            Visit Site →
-          </a>
-        </div>
-      </div>
-
-      {/* ── In Development ── */}
-      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.16s' }}>
-        Currently Building
-      </div>
-      <div className={styles.grid} style={{ gridTemplateColumns: '1fr', marginBottom: '40px' }}>
-        <div
-          className={`${styles.card} reveal`}
-          style={{ transitionDelay: '0.18s' }}
-        >
-          <div className={styles.cardTop}>
-            <span className={styles.num}>{inProgress.num}</span>
-            <div className={styles.cardTags}>
-              {inProgress.tags.map(t => (
-                <span key={t} className="tag">{t}</span>
-              ))}
-            </div>
-          </div>
-          <h3 className={styles.cardTitle}>{inProgress.title}</h3>
-          {inProgress.award && (
-            <span className={styles.award}>✦ {inProgress.award}</span>
-          )}
-          <p className={styles.cardRole}>{inProgress.role}</p>
-          <p className={styles.cardDesc}>{inProgress.desc}</p>
-          <span className={styles.cardLink} style={{ color: '#9ca3af', cursor: 'default' }}>
-            Coming Soon
-          </span>
-        </div>
-      </div>
-
-      {/* ── Academic Projects ── */}
-      <div className={`${styles.academicLabel} reveal`} style={{ transitionDelay: '0.22s' }}>
-        University Projects
-      </div>
-      <div className={styles.grid}>
-        {academic.map((p, i) => (
-          <div
-            key={p.title}
-            className={`${styles.card} reveal`}
-            style={{ transitionDelay: `${0.2 + i * 0.1}s` }}
-          >
-            <div className={styles.cardTop}>
-              <span className={styles.num}>{p.num}</span>
-              <div className={styles.cardTags}>
-                {p.tags.map(t => (
-                  <span key={t} className="tag">{t}</span>
-                ))}
+          <div className={styles.ownedGrid}>
+            <article className={`${styles.card} ${styles.featured} reveal`}>
+              <div className={styles.cardTop}>
+                <span className={styles.eyebrow}>Independent product</span>
+                <span className={styles.status}>Live · Ongoing development</span>
               </div>
-            </div>
-            <h3 className={styles.cardTitle}>{p.title}</h3>
-            {p.award && (
-              <span className={styles.award}>✦ {p.award}</span>
-            )}
-            <p className={styles.cardRole}>{p.role}</p>
-            <p className={styles.cardDesc}>{p.desc}</p>
-            <a href={p.github} target="_blank" rel="noreferrer" className={styles.cardLink}>
-              GitHub →
-            </a>
+              <h4 className={styles.featuredTitle}>SenYu</h4>
+              <p className={styles.subtitle}>Peer-to-peer badminton marketplace</p>
+              <p className={styles.contribution}>Creator &amp; solo developer</p>
+              <p className={styles.description}>A C2C marketplace for secondhand badminton rackets. I continue to build and maintain the product end to end, from the storefront and APIs to payments and administration.</p>
+              <ul className={styles.highlights}>
+                <li>Order flows for self-arranged, Stripe-managed, and platform-inspected trades.</li>
+                <li>Checkout, seller payouts, and membership workflows integrated with Stripe.</li>
+                <li>Claude-powered listing tools, recommendations, search, and dispute support.</li>
+                <li>Real-time messaging, refunds, and marketplace administration.</li>
+              </ul>
+              <Tags items={['React', 'Node.js', 'MongoDB', 'Stripe', 'Socket.IO', 'Claude AI']} />
+              <div className={styles.cardFooter}><ProjectLink href="https://senyubadminton.com">Visit SenYu</ProjectLink></div>
+            </article>
+
+            <article className={`${styles.card} ${styles.business} reveal`}>
+              <div className={styles.cardTop}>
+                <span className={styles.eyebrow}>Owner-operated business</span>
+                <span className={styles.status}>Live business</span>
+              </div>
+              <h4 className={styles.featuredTitle}>Clocodile</h4>
+              <p className={styles.subtitle}>Private car service booking website</p>
+              <p className={styles.contribution}>Owner, developer &amp; operator</p>
+              <p className={styles.description}>A booking website for my private car service. I built the website and operate it as a revenue-generating business, handling its development and day-to-day operation.</p>
+              <ul className={styles.highlights}>
+                <li>Bookings, driver applications, and customer reviews.</li>
+                <li>A multilingual website and an administration dashboard for daily operations.</li>
+              </ul>
+              <Tags items={['Next.js', 'TypeScript', 'Supabase']} />
+              <div className={styles.cardFooter}><ProjectLink href="https://clocoexp.com">Visit Clocodile</ProjectLink></div>
+            </article>
           </div>
-        ))}
+        </div>
+
+        <div className={styles.group}>
+          <div className={`${styles.groupHeader} reveal`}>
+            <h3>Company projects</h3>
+            <p>My development work at National Supplys Co. and 3H Pharmaceuticals.</p>
+          </div>
+          <div className={styles.companyProjects}>
+            {professional.map(project => (
+              <article key={project.title} className={`${styles.card} ${styles.companyCard} reveal`}>
+                <div className={styles.projectIdentity}>
+                  <p className={styles.eyebrow}>{project.company}</p>
+                  <h4 className={styles.projectTitle}>{project.title}</h4>
+                  <p className={styles.contribution}>{project.contribution}</p>
+                  {project.status && <span className={styles.status}>{project.status}</span>}
+                  {project.website && <div className={styles.identityLink}><ProjectLink href={project.website}>Visit website</ProjectLink></div>}
+                </div>
+                <div className={styles.projectDetails}>
+                  {project.desc && <p className={styles.description}>{project.desc}</p>}
+                  {project.highlights && <ul className={styles.highlights}>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>}
+                  <Tags items={project.tags} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.group}>
+          <div className={`${styles.groupHeader} reveal`}>
+            <h3>University projects</h3>
+            <p>Frontend development with project teams at UCF.</p>
+          </div>
+          <div className={styles.academicGrid}>
+            {academic.map(project => (
+              <article key={project.title} className={`${styles.card} reveal`}>
+                <p className={styles.eyebrow}>{project.date}</p>
+                <h4 className={styles.projectTitle}>{project.title}</h4>
+                {project.award && <p className={styles.award}>{project.award}</p>}
+                <p className={styles.description}>{project.desc}</p>
+                <Tags items={project.tags} />
+                <div className={styles.cardFooter}><ProjectLink href={project.github}>View on GitHub</ProjectLink></div>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

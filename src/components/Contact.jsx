@@ -51,10 +51,10 @@ export default function Contact() {
 
   return (
     <section id="contact" className={styles.section}>
-      <div className="reveal" style={{ textAlign: 'center' }}>
+      <div className={`${styles.header} reveal`}>
         <div className="section-label">Let&apos;s connect</div>
         <h2 className="section-title">Get in touch</h2>
-        <p className="section-desc" style={{ margin: '0 auto 40px' }}>
+        <p className="section-desc">
           Have a project in mind, or just want to say hi? My inbox is always open.
         </p>
       </div>

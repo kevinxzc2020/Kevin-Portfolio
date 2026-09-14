@@ -26,7 +26,7 @@
   font-size: 1.15rem;
   font-weight: 900;
   letter-spacing: -0.5px;
-  color: var(--accent1);
+  color: var(--accent-text);
 }
 
 .tagline {
@@ -51,7 +51,7 @@
 }
 
 .socialLink:hover {
-  color: var(--accent1);
+  color: var(--accent-text);
 }
 
 .right {

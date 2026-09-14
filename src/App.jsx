@@ -39,11 +39,11 @@ function App() {
       <main>
         <Hero />
         <About />
-        <Education />
         <Projects />
-        <Services />
         <Experience />
         <Skills />
+        <Education />
+        <Services />
         <Contact />
       </main>
       <Footer />

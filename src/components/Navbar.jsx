@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import styles from './Navbar.module.css'
 
-const links = ['About', 'Education', 'Projects', 'Services', 'Experience', 'Skills', 'Contact']
+const links = ['About', 'Projects', 'Experience', 'Skills', 'Education', 'Services', 'Contact']
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -39,13 +39,14 @@ export default function Navbar() {
       }
       setActive(current)
     }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   // Close menu on resize to desktop
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth > 480) setMenuOpen(false) }
+    const onResize = () => { if (window.innerWidth > 960) setMenuOpen(false) }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
@@ -87,6 +88,8 @@ export default function Navbar() {
             className={`${styles.hamburger} ${menuOpen ? styles.hamburgerOpen : ''}`}
             onClick={() => setMenuOpen(m => !m)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             <span /><span /><span />
           </button>
@@ -98,7 +101,7 @@ export default function Navbar() {
         className={`${styles.overlay} ${menuOpen ? styles.overlayOpen : ''}`}
         onClick={() => setMenuOpen(false)}
       />
-      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
+      <div id="mobile-navigation" className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
         {links.map(l => (
           <a
             key={l}

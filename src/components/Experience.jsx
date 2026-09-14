@@ -2,16 +2,23 @@ import styles from './Experience.module.css'
 
 const jobs = [
   {
+    role: 'Junior Software Engineer — Full-Stack / E-commerce',
+    company: 'National Supplys Co.',
+    period: 'Aug 2026 — Present',
+    current: true,
+    bullets: [],
+  },
+  {
     role: 'Operations Support & Data Specialist',
     company: '3H Pharmaceuticals LLC',
     location: 'Orlando, FL',
-    period: 'Jul 2025 — Present',
+    period: 'Jul 2025 — Aug 2026',
     type: 'Full-time',
-    current: true,
+    current: false,
     bullets: [
-      'Manage and maintain the ERP system to ensure data integrity and operational accuracy across departments.',
-      'Support leadership with technical documentation, system updates, and internal reporting.',
-      'Coordinate inventory records and provide on-call technical support for daily pharmaceutical operations.',
+      'Managed and maintained the ERP system to ensure data integrity and operational accuracy across departments.',
+      'Supported leadership with technical documentation, system updates, and internal reporting.',
+      'Coordinated inventory records and provided on-call technical support for daily pharmaceutical operations.',
       'Designed and built the company\'s business website on Shopify from scratch — facility overview, services, customization offerings, and contact page. Handled layout, design, and Liquid template development end-to-end. Live at 3h.life.',
     ],
   },
@@ -55,18 +62,24 @@ export default function Experience() {
             <div className={`${styles.content} ${job.current ? styles.contentCurrent : ''}`}>
               <div className={styles.meta}>
                 <span className={styles.period}>{job.period}</span>
-                <span className={`${styles.badge} ${job.current ? styles.badgeCurrent : ''} ${job.type === 'Short-term' ? styles.badgeShort : ''}`}>
-                  {job.current && <span className={styles.badgeDot} />}
-                  {job.type}
-                </span>
+                {(job.type || job.current) && (
+                  <span className={`${styles.badge} ${job.current ? styles.badgeCurrent : ''} ${job.type === 'Short-term' ? styles.badgeShort : ''}`}>
+                    {job.current && <span className={styles.badgeDot} />}
+                    {job.type || 'Current'}
+                  </span>
+                )}
               </div>
               <h3 className={styles.role}>{job.role}</h3>
-              <p className={styles.company}>{job.company} · {job.location}</p>
-              <ul className={styles.bullets}>
-                {job.bullets.map((b, j) => (
-                  <li key={j} className={styles.bullet}>{b}</li>
-                ))}
-              </ul>
+              <p className={styles.company}>
+                {job.company}{job.location && <> · {job.location}</>}
+              </p>
+              {job.bullets.length > 0 && (
+                <ul className={styles.bullets}>
+                  {job.bullets.map((b, j) => (
+                    <li key={j} className={styles.bullet}>{b}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         ))}
