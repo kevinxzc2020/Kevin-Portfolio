@@ -6,11 +6,11 @@ const professional = [
     title: 'E-commerce Platform',
     contribution: 'Full-stack development',
     status: 'In development',
-    tags: ['Medusa', 'Node.js', 'TypeScript'],
+    tags: ['Next.js', 'Medusa', 'Node.js', 'TypeScript', 'Stripe'],
     highlights: [
-      'Developing customer-facing account, authentication, membership, and related user workflows.',
-      'Building and extending a custom e-commerce administration platform using Medusa, Node.js, and TypeScript, with workflows and management features inspired by Shopify.',
-      'Developing backend functionality, data models, APIs, and business workflows to support the company’s commerce operations.',
+      'Built Stripe membership flows across the Next.js storefront and Medusa admin, including checkout, trials, self-service cancellation, and account sync.',
+      'Added admin tools for draft orders, store credit, a customer inbox, discount rules, email campaigns, and analytics.',
+      'Integrated ShipStation live shipping rates and Google Merchant sync, and built Shopify-to-Medusa migration tooling.',
     ],
   },
   {
@@ -19,10 +19,9 @@ const professional = [
     contribution: 'Mobile development',
     tags: ['Flutter', 'Dart', 'Codemagic', 'TestFlight', 'App Store Connect'],
     highlights: [
-      'Developed a cross-platform mobile application using Flutter and Dart, recreating the functionality of EvoCoat’s existing web platform for a mobile-first experience.',
-      'Rebuilt core workflows including OEM/Fleet color search, formula management, toner pricing, mixing calculations, printing and label generation, account settings, and session management.',
-      'Integrated the mobile application with the company’s existing internal business data infrastructure.',
-      'Configured iOS build, testing, and distribution workflows through Codemagic, TestFlight, and App Store Connect.',
+      'Rebuilt EvoCoat’s web platform as a Flutter app covering color search, formulas, toner pricing, mixing calculations, and label printing.',
+      'Connected a spectrometer over Wi-Fi and matched its color readings to existing formulas.',
+      'Shipped iOS release builds through Codemagic, TestFlight, and App Store Connect.',
     ],
   },
   {
@@ -80,7 +79,7 @@ export default function Projects() {
         <div className={`${styles.header} reveal`}>
           <div className="section-label">Selected work</div>
           <h2 className="section-title">Projects &amp; ventures</h2>
-          <p className="section-desc">Products I own, software I build at work, and the team projects that started it all.</p>
+          <p className="section-desc">Products I own, client work, software I build at work, and the team projects that started it all.</p>
         </div>
 
         <div className={styles.group}>
@@ -125,6 +124,30 @@ export default function Projects() {
               <div className={styles.cardFooter}><ProjectLink href="https://clocoexp.com">Visit Clocodile</ProjectLink></div>
             </article>
           </div>
+        </div>
+
+        <div className={styles.group}>
+          <div className={`${styles.groupHeader} reveal`}>
+            <h3>Client work</h3>
+            <p>Websites I&apos;m building for clients.</p>
+          </div>
+          <article className={`${styles.card} ${styles.clientCard} reveal`}>
+            <a href="https://pico-pico-nine.vercel.app" target="_blank" rel="noreferrer" className={styles.preview}>
+              <img src="/pico-preview.jpg" alt="PicoPico home page preview" width="1265" height="800" loading="lazy" />
+            </a>
+            <div className={styles.projectDetails}>
+              <span className={styles.status}>In development · Preview</span>
+              <h4 className={styles.projectTitle}>PicoPico</h4>
+              <p className={styles.subtitle}>Pickleball &amp; badminton club website</p>
+              <p className={styles.contribution}>Full-stack development</p>
+              <ul className={styles.highlights}>
+                <li>Court booking, memberships with QR member cards, and events with waiting lists.</li>
+                <li>An installable staff app for front-desk operations, with role-based access.</li>
+              </ul>
+              <Tags items={['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle', 'Tailwind CSS', 'Three.js']} />
+              <div className={styles.cardFooter}><ProjectLink href="https://pico-pico-nine.vercel.app">View preview</ProjectLink></div>
+            </div>
+          </article>
         </div>
 
         <div className={styles.group}>
