@@ -49,7 +49,7 @@ export default function Hero() {
 
       <a href="#projects" className={styles.shots} aria-label="See my projects">
         <img src="/pico-preview.jpg" alt="PicoPico club website" width="1265" height="800" className={styles.shotBack} />
-        <img src="/clocodile-preview.jpg" alt="Clocodile booking website" width="1265" height="790" className={styles.shotMid} />
+        <img src="/evocoat-hero.jpg" alt="EvoCoat mobile app" width="1265" height="790" className={styles.shotMid} />
         <img src="/senyu-home.jpg" alt="SenYu home page" width="1280" height="752" className={styles.shotFront} />
       </a>
     </section>
