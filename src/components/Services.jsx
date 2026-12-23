@@ -19,6 +19,17 @@ const services = [
     price: 'Discuss scope first',
     cta: 'Tell me what you need',
   },
+  {
+    num: '03',
+    icon: '🚘',
+    title: 'Private Car Service — Clocodile',
+    desc: 'My own private ride service in Orlando and beyond. Check your price online, confirm the details, and book in advance. Mainly available on weekends.',
+    features: ['MCO airport transfers', 'Disney & Universal theme parks', 'Port Canaveral and Gainesville rides', 'Chinese & English support'],
+    price: 'Instant online price',
+    cta: 'Book a ride',
+    href: 'https://clocoexp.com',
+    wide: true,
+  },
 ]
 
 export default function Services() {
@@ -26,10 +37,11 @@ export default function Services() {
     <section id="services" className={styles.section}>
       <div className={`${styles.header} reveal`}>
         <div className="section-label">What I offer</div>
-        <h2 className="section-title">Web Dev Services</h2>
+        <h2 className="section-title">Services</h2>
         <p className="section-desc">
-          Looking to get a website built? I take on freelance projects — from simple landing pages
-          to full marketplace apps. Each project is scoped individually; reach out and we&apos;ll figure out what fits.
+          I take on freelance web projects, from simple landing pages to full marketplace apps, and I run
+          Clocodile, a private car service in Orlando. Web projects are scoped individually; reach out and
+          we&apos;ll figure out what fits.
         </p>
       </div>
 
@@ -37,7 +49,7 @@ export default function Services() {
         {services.map((s, i) => (
           <div
             key={s.num}
-            className={`${styles.card} ${s.featured ? styles.featured : ''} reveal`}
+            className={`${styles.card} ${s.featured ? styles.featured : ''} ${s.wide ? styles.wide : ''} reveal`}
             style={{ transitionDelay: `${0.1 + i * 0.1}s` }}
           >
             {s.featured && <div className={styles.featuredBadge}>Most common</div>}
@@ -56,7 +68,11 @@ export default function Services() {
             </ul>
             <div className={styles.footer}>
               <span className={styles.price}>{s.price}</span>
-              <a href="#contact" className={`${styles.cta} ${s.featured ? styles.ctaPrimary : ''}`}>
+              <a
+                href={s.href || '#contact'}
+                {...(s.href && { target: '_blank', rel: 'noreferrer' })}
+                className={`${styles.cta} ${s.featured ? styles.ctaPrimary : ''}`}
+              >
                 {s.cta} →
               </a>
             </div>
@@ -65,7 +81,7 @@ export default function Services() {
       </div>
 
       <p className={`${styles.note} reveal`}>
-        Pricing is always discussed upfront — no surprises. I&apos;ll give you a clear scope before any work starts.
+        Web project pricing is always discussed upfront — no surprises. I&apos;ll give you a clear scope before any work starts.
       </p>
     </section>
   )

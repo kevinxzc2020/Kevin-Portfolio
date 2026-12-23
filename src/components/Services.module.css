@@ -16,8 +16,15 @@
   margin: 0 auto;
 }
 
+.wide { grid-column: 1 / -1; }
+.wide .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 20px; }
+
 @media (max-width: 700px) {
   .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide .features {
     grid-template-columns: 1fr;
   }
 }
