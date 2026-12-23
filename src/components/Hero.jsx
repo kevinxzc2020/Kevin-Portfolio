@@ -15,8 +15,9 @@ export default function Hero() {
           <a href="https://senyubadminton.com" target="_blank" rel="noreferrer" className={styles.inlineLink}>
             SenYu
           </a>
-          , a marketplace for high-end badminton gear. I&apos;m open to new roles.
+          , a marketplace for high-end badminton gear.
         </p>
+        <p className={styles.open}>I&apos;m open to new roles.</p>
 
         <div className={styles.cta}>
           <a href="#projects" className="btn btn-primary">
@@ -47,8 +48,8 @@ export default function Hero() {
 
       <a href="#projects" className={styles.shots} aria-label="See my projects">
         <img src="/pico-preview.jpg" alt="PicoPico club website" width="1265" height="800" className={styles.shotBack} />
-        <img src="/evocoat-hero.jpg" alt="EvoCoat mobile app" width="1265" height="790" className={styles.shotMid} />
-        <img src="/senyu-home.jpg" alt="SenYu home page" width="1280" height="752" className={styles.shotFront} />
+        <img src="/senyu-home.jpg" alt="SenYu home page" width="1280" height="752" className={styles.shotMid} />
+        <img src="/evocoat-phone.webp" alt="EvoCoat mobile app" width="562" height="1182" className={styles.phone} />
       </a>
     </section>
   )

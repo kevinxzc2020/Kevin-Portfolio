@@ -22,11 +22,20 @@
 
 .sub {
   max-width: 46ch;
-  margin-bottom: 32px;
+  margin-bottom: 18px;
   font-size: 1.1rem;
   line-height: 1.75;
   color: var(--muted);
   text-wrap: balance;
+}
+
+.open {
+  margin-bottom: 32px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--text);
 }
 
 .inlineLink {
@@ -58,11 +67,21 @@
 }
 
 .shotBack { width: 78%; top: 0; right: 0; }
-.shotMid { width: 54%; right: 0; bottom: 0; }
-.shotFront { width: 66%; left: 0; bottom: 11%; }
+.shotMid { width: 66%; left: 0; bottom: 11%; }
+
+/* A single phone standing in front of both screenshots */
+.shots .phone {
+  width: 30%;
+  right: 9%;
+  bottom: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 18px 28px rgba(5, 8, 15, 0.28));
+}
 
 .shots:hover .shotBack { transform: translateY(-6px); }
-.shots:hover .shotMid { transform: translateY(6px); }
+.shots:hover .phone { transform: translateY(-6px); }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 116px; }
