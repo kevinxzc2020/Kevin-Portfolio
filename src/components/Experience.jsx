@@ -5,7 +5,6 @@ const jobs = [
     role: 'Junior Software Engineer — Full-Stack / E-commerce',
     company: 'National Supplys Co.',
     period: 'Aug 2026 — Present',
-    current: true,
     bullets: [],
     more: 'See the e-commerce platform and EvoCoat app',
   },
@@ -15,7 +14,6 @@ const jobs = [
     location: 'Orlando, FL',
     period: 'Jul 2025 — Aug 2026',
     type: 'Full-time',
-    current: false,
     bullets: [
       'Managed and maintained the ERP system to ensure data integrity and operational accuracy across departments.',
       'Supported leadership with technical documentation, system updates, and internal reporting.',
@@ -29,7 +27,6 @@ const jobs = [
     location: 'Orlando, FL',
     period: '2023 — 2024',
     type: 'Part-time',
-    current: false,
     bullets: [
       'Provided targeted instructional support and facilitated learning sessions for students at Freedom High School.',
       'Collaborated with educators to deliver curriculum-aligned academic assistance.',
@@ -52,9 +49,7 @@ export default function Experience() {
           <article key={job.role} className={`${styles.row} reveal`}>
             <div className={styles.aside}>
               {job.period}
-              {job.current
-                ? <span className={styles.current}>Current</span>
-                : <span className={styles.kind}>{job.type}</span>}
+              {job.type && <span className={styles.kind}>{job.type}</span>}
             </div>
             <div>
               <h3 className={styles.title}>{job.role}</h3>

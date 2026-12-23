@@ -4,20 +4,18 @@ export default function Hero() {
   return (
     <section id="hero" className={styles.hero}>
       <div className={styles.copy}>
-        <p className={styles.status}>Open to work</p>
-
         <h1 className={styles.title}>
           <span className={styles.name}>Kevin Xu</span>{' '}
           <span className={styles.role}>Full-Stack&nbsp;Dev</span>
         </h1>
 
         <p className={styles.sub}>
-          Full-stack engineer at National Supplys Co., based in Orlando.
-          I also build and maintain{' '}
+          I&apos;m an engineer at National Supplys Co. in Orlando, working on its online store
+          and mobile app. On my own time I build{' '}
           <a href="https://senyubadminton.com" target="_blank" rel="noreferrer" className={styles.inlineLink}>
             SenYu
           </a>
-          {' '}— a C2C marketplace for high-end badminton gear.
+          , a marketplace for high-end badminton gear. I&apos;m open to new roles.
         </p>
 
         <div className={styles.cta}>

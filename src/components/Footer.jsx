@@ -44,7 +44,6 @@ export default function Footer() {
             <span>Orlando, FL</span>
           </div>
           <div className={styles.clock}>
-            <span className={styles.clockDot} />
             <span>{time} local time</span>
           </div>
         </div>

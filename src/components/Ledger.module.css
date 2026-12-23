@@ -16,15 +16,6 @@
 .aside { color: var(--muted); font-size: 0.9rem; font-weight: 600; line-height: 1.6; }
 .kind { display: block; font-weight: 500; }
 
-.current { display: flex; align-items: center; gap: 8px; color: var(--accent-text); }
-.current::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-}
-
 .title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; color: var(--text); }
 .sub { margin-top: 2px; font-size: 0.95rem; color: var(--muted); }
 
