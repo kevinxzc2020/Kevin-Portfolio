@@ -40,7 +40,9 @@ const work = [
     eyebrow: 'National Supplys Co.',
     title: 'E-commerce Platform',
     role: 'Full-stack development',
-    status: 'In development',
+    status: 'Live website',
+    image: { src: '/nsc-preview.jpg', alt: 'National Supply Co. online store home page' },
+    link: { href: 'https://www.nationalsupplys.com/', label: 'Visit store' },
     tags: ['Next.js', 'Medusa', 'Node.js', 'TypeScript', 'Stripe'],
     highlights: [
       'Built Stripe membership flows across the Next.js storefront and Medusa admin, including checkout, trials, self-service cancellation, and account sync.',
@@ -52,6 +54,7 @@ const work = [
     eyebrow: 'National Supplys Co.',
     title: 'EvoCoat Mobile App',
     role: 'Mobile development',
+    image: { src: '/evocoat-preview.jpg', alt: 'EvoCoat app: color formula, sign-in, and toner screens' },
     tags: ['Flutter', 'Dart', 'Codemagic', 'TestFlight', 'App Store Connect'],
     highlights: [
       'Rebuilt EvoCoat’s web platform as a Flutter app covering color search, formulas, toner pricing, mixing calculations, and label printing.',
@@ -111,12 +114,14 @@ const academic = [
 ]
 
 function ProjectCard({ project: p }) {
+  const Shot = p.link ? 'a' : 'div'
+  const shotLink = p.link ? { href: p.link.href, target: '_blank', rel: 'noreferrer', tabIndex: -1 } : {}
   return (
     <article className={`${styles.card} reveal`}>
       {p.image && (
-        <a href={p.link.href} target="_blank" rel="noreferrer" className={styles.shot} tabIndex={-1}>
+        <Shot className={styles.shot} {...shotLink}>
           <img src={p.image.src} alt={p.image.alt} width="1265" height="790" loading="lazy" />
-        </a>
+        </Shot>
       )}
       <div className={styles.body}>
         <div className={styles.meta}>
