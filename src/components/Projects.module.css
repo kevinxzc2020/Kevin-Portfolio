@@ -144,6 +144,7 @@
 .projectDetails .description { margin-bottom: 20px; }
 .identityLink { margin-top: 20px; }
 .clientCard { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; }
 .preview { display: block; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .preview img { display: block; width: 100%; height: auto; }
 .preview:focus-visible { outline: 2px solid var(--accent1); outline-offset: 4px; }

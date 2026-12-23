@@ -32,6 +32,7 @@ const professional = [
     tags: ['Shopify', 'Liquid', 'HTML5', 'CSS3', 'JavaScript'],
     desc: 'Built and launched 3H Pharmaceuticals’ corporate website on Shopify, migrating the company’s legacy Wix site. I designed the page layouts and built custom Liquid templates without third-party themes or apps. The website remains live and is operated by the company.',
     website: 'https://3h.life',
+    image: '/3h-preview.jpg',
   },
 ]
 
@@ -91,8 +92,9 @@ export default function Projects() {
             <article className={`${styles.card} ${styles.featured} reveal`}>
               <div className={styles.cardTop}>
                 <span className={styles.eyebrow}>Independent product</span>
-                <span className={styles.status}>Live · Ongoing development</span>
+                <span className={styles.status}>In development</span>
               </div>
+              <img src="/senyu-preview.jpg" alt="SenYu racket passport screen" width="1265" height="790" loading="lazy" className={styles.shot} />
               <h4 className={styles.featuredTitle}>SenYu</h4>
               <p className={styles.subtitle}>Peer-to-peer badminton marketplace</p>
               <p className={styles.contribution}>Creator &amp; solo developer</p>
@@ -112,6 +114,7 @@ export default function Projects() {
                 <span className={styles.eyebrow}>Owner-operated business</span>
                 <span className={styles.status}>Live business</span>
               </div>
+              <img src="/clocodile-preview.jpg" alt="Clocodile booking home page" width="1265" height="790" loading="lazy" className={styles.shot} />
               <h4 className={styles.featuredTitle}>Clocodile</h4>
               <p className={styles.subtitle}>Private car service booking website</p>
               <p className={styles.contribution}>Owner, developer &amp; operator</p>
@@ -166,6 +169,7 @@ export default function Projects() {
                   {project.website && <div className={styles.identityLink}><ProjectLink href={project.website}>Visit website</ProjectLink></div>}
                 </div>
                 <div className={styles.projectDetails}>
+                  {project.image && <img src={project.image} alt={`${project.company} website home page`} width="1265" height="790" loading="lazy" className={styles.shot} />}
                   {project.desc && <p className={styles.description}>{project.desc}</p>}
                   {project.highlights && <ul className={styles.highlights}>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>}
                   <Tags items={project.tags} />
