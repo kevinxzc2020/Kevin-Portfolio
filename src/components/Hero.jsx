@@ -49,8 +49,8 @@ export default function Hero() {
 
       <a href="#projects" className={styles.shots} aria-label="See my projects">
         <img src="/pico-preview.jpg" alt="PicoPico club website" width="1265" height="800" className={styles.shotBack} />
-        <img src="/senyu-preview.jpg" alt="SenYu racket passport screen" width="1147" height="716" className={styles.shotMid} />
-        <img src="/clocodile-preview.jpg" alt="Clocodile booking website" width="1265" height="790" className={styles.shotFront} />
+        <img src="/clocodile-preview.jpg" alt="Clocodile booking website" width="1265" height="790" className={styles.shotMid} />
+        <img src="/senyu-home.jpg" alt="SenYu home page" width="1280" height="752" className={styles.shotFront} />
       </a>
     </section>
   )

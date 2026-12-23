@@ -7,7 +7,7 @@ const owned = [
     subtitle: 'Peer-to-peer badminton marketplace',
     role: 'Creator & solo developer',
     status: 'In development',
-    image: { src: '/senyu-preview.jpg', alt: 'SenYu racket passport screen' },
+    image: { src: '/senyu-home.jpg', alt: 'SenYu home page' },
     desc: 'A C2C marketplace for secondhand badminton rackets. I continue to build and maintain the product end to end, from the storefront and APIs to payments and administration.',
     highlights: [
       'Order flows for self-arranged, Stripe-managed, and platform-inspected trades.',
