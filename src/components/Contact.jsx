@@ -52,18 +52,16 @@ export default function Contact() {
   return (
     <section id="contact" className={styles.section}>
       <div className={`${styles.header} reveal`}>
-        <div className="section-label">Let&apos;s connect</div>
         <h2 className="section-title">Get in touch</h2>
         <p className="section-desc">
           Have a project in mind, or just want to say hi? My inbox is always open.
         </p>
       </div>
 
-      <div className={`${styles.layout} reveal`} style={{ transitionDelay: '0.1s' }}>
+      <div className={`${styles.layout} reveal`}>
 
         {/* ── Left: info card ── */}
         <div className={styles.card}>
-          <div className={styles.cardAccent} />
           <h3 className={styles.cardTitle}>
             Let&apos;s build something<br />great together.
           </h3>
@@ -78,9 +76,9 @@ export default function Contact() {
                 <span className={styles.linkSub}>{l.sub}</span>
               </a>
             ))}
-            <button onClick={copyWeChat} className={`${styles.linkBtn} ${styles.wechatBtn}`}>
+            <button onClick={copyWeChat} type="button" className={styles.linkBtn}>
               <span className={styles.linkLabel}>WeChat</span>
-              <span className={styles.linkSub}>{copied ? 'Copied!' : WECHAT_ID}</span>
+              <span className={styles.linkSub}>{copied ? 'Copied!' : `${WECHAT_ID} (copy)`}</span>
             </button>
           </div>
         </div>
@@ -89,29 +87,29 @@ export default function Contact() {
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.formRow}>
             <div className={styles.field}>
-              <label className={styles.label}>Name</label>
+              <label htmlFor="contact-name" className={styles.label}>Name</label>
               <input
                 className={styles.input}
-                type="text" name="name" required
+                type="text" id="contact-name" name="name" required
                 placeholder="Your name"
                 value={form.name} onChange={handleChange}
               />
             </div>
             <div className={styles.field}>
-              <label className={styles.label}>Email</label>
+              <label htmlFor="contact-email" className={styles.label}>Email</label>
               <input
                 className={styles.input}
-                type="email" name="email" required
+                type="email" id="contact-email" name="email" required
                 placeholder="your@email.com"
                 value={form.email} onChange={handleChange}
               />
             </div>
           </div>
-          <div className={styles.field}>
-            <label className={styles.label}>Message</label>
+          <div className={`${styles.field} ${styles.grow}`}>
+            <label htmlFor="contact-message" className={styles.label}>Message</label>
             <textarea
               className={styles.textarea}
-              name="message" required rows={5}
+              id="contact-message" name="message" required rows={5}
               placeholder="Tell me about your project..."
               value={form.message} onChange={handleChange}
             />

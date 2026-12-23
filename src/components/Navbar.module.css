@@ -9,13 +9,12 @@
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   background: var(--nav-bg);
-  border-bottom: 1px solid rgba(0, 47, 167, 0.07);
+  border-bottom: 1px solid var(--border);
   transition: padding 0.3s, box-shadow 0.3s;
 }
 
 .scrolled {
   padding: 13px var(--side-pad);
-  box-shadow: 0 2px 24px rgba(0, 47, 167, 0.07);
 }
 
 .logo {
@@ -34,12 +33,11 @@
 }
 
 .link {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--muted);
   transition: color 0.2s;
   position: relative;
-  letter-spacing: 0.3px;
 }
 
 .link::after {
@@ -47,7 +45,7 @@
   position: absolute;
   bottom: -4px; left: 0;
   width: 0; height: 1.5px;
-  background: var(--accent1);
+  background: var(--accent-text);
   transition: width 0.25s;
   border-radius: 2px;
 }

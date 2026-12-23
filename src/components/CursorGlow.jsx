@@ -19,6 +19,8 @@ export default function CursorGlow() {
 const styles = {
   glow: {
     position: 'fixed',
+    left: -400,
+    top: -400,
     width: 320,
     height: 320,
     borderRadius: '50%',

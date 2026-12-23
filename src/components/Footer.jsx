@@ -41,7 +41,6 @@ export default function Footer() {
 
         <div className={styles.right}>
           <div className={styles.location}>
-            <span className={styles.locationDot}>📍</span>
             <span>Orlando, FL</span>
           </div>
           <div className={styles.clock}>
@@ -53,7 +52,6 @@ export default function Footer() {
 
       <div className={styles.bottom}>
         <span>© {new Date().getFullYear()} Zhichen (Kevin) Xu · All rights reserved.</span>
-        <span className={styles.hint}>👾 13 secrets hidden somewhere on this page...</span>
       </div>
     </footer>
   )

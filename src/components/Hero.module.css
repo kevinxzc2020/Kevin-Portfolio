@@ -1,127 +1,98 @@
 .hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 88vh;
-  padding: 100px var(--side-pad) 60px;
-  position: relative;
-  overflow: hidden;
-  background: var(--bg);
-  /* subtle dot grid instead of glowing blobs */
-  background-image: radial-gradient(circle, rgba(0,47,167,0.07) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* vignette to fade the dot grid at edges */
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 40%, var(--bg) 100%);
-  pointer-events: none;
-}
-
-/* tag */
-.tag {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 72px);
   align-items: center;
-  gap: 8px;
-  background: transparent;
-  border: 1px solid rgba(0, 47, 167, 0.2);
-  border-radius: 6px;
-  padding: 6px 14px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--accent-text);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
-  width: fit-content;
-  position: relative;
-  z-index: 1;
+  min-height: min(88vh, 860px);
+  padding: 128px var(--side-pad) 72px;
+  background: var(--bg);
 }
 
-.dot {
-  width: 6px; height: 6px;
+.status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #22c55e;
-  animation: pulse 2s ease-in-out infinite;
-  flex-shrink: 0;
-  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.75); }
-}
-
-/* headline */
-.title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 20px;
-  margin-bottom: 24px;
-  position: relative;
-  z-index: 1;
-}
+.title { margin-bottom: 24px; }
+.name, .role { display: block; font-weight: 800; }
 
 .name {
-  font-size: clamp(3rem, 7vw, 5.8rem);
-  font-weight: 900;
-  letter-spacing: -3px;
+  font-size: clamp(3.2rem, 7vw, 5.6rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
   color: var(--text);
-  line-height: 1;
-}
-
-.slash {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 300;
-  color: var(--accent-text);
-  opacity: 0.4;
-  line-height: 1;
-  letter-spacing: 0;
 }
 
 .role {
-  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -1.5px;
+  margin-top: 12px;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   color: var(--accent-text);
-  line-height: 1;
 }
 
-/* sub */
 .sub {
-  font-size: clamp(0.97rem, 1.8vw, 1.12rem);
+  max-width: 46ch;
+  margin-bottom: 32px;
+  font-size: 1.1rem;
+  line-height: 1.75;
   color: var(--muted);
-  max-width: 500px;
-  margin-bottom: 36px;
-  line-height: 1.9;
-  font-weight: 400;
-  position: relative;
-  z-index: 1;
+  text-wrap: pretty;
 }
 
 .inlineLink {
   color: var(--accent-text);
   font-weight: 600;
-  border-bottom: 1px solid rgba(0,47,167,0.3);
-  transition: border-color 0.2s;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
 }
-.inlineLink:hover { border-color: var(--accent1); }
+.inlineLink:hover { text-decoration-color: currentColor; }
 
-/* CTA */
-.cta {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+.cta { display: flex; flex-wrap: wrap; gap: 8px; }
+.cta :global(.btn) { padding-inline: 17px; }
+
+/* Overlapping screenshots of real projects */
+.shots {
   position: relative;
-  z-index: 1;
+  display: block;
+  aspect-ratio: 1 / 0.86;
 }
 
-@media (max-width: 600px) {
-  .title { gap: 8px 12px; }
-  .slash { display: none; }
-  .role { font-size: clamp(1.4rem, 6vw, 2rem); }
+.shots img {
+  position: absolute;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shot-shadow);
+  transition: transform 0.35s ease;
+}
+
+.shotBack { width: 78%; top: 0; right: 0; }
+.shotMid { width: 54%; right: 0; bottom: 0; }
+.shotFront { width: 66%; left: 0; bottom: 11%; }
+
+.shots:hover .shotBack { transform: translateY(-6px); }
+.shots:hover .shotMid { transform: translateY(6px); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 116px; }
+  .shots { width: 100%; max-width: 560px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shots img { transition: none; }
 }

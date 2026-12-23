@@ -1,0 +1,41 @@
+/* Shared by Experience, Skills and Education: label on the left, detail on the right */
+.section { padding: var(--section-v) var(--side-pad); }
+.plain { background: var(--bg); }
+.tinted { background: var(--bg2); }
+
+.list { border-bottom: 1px solid var(--border); }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: 40px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+
+.aside { color: var(--muted); font-size: 0.9rem; font-weight: 600; line-height: 1.6; }
+.kind { display: block; font-weight: 500; }
+
+.current { display: flex; align-items: center; gap: 8px; color: var(--accent-text); }
+.current::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; color: var(--text); }
+.sub { margin-top: 2px; font-size: 0.95rem; color: var(--muted); }
+
+.bullets { margin-top: 14px; padding-left: 18px; max-width: 72ch; color: var(--muted); }
+.bullets li { font-size: 0.95rem; line-height: 1.7; }
+.bullets li + li { margin-top: 6px; }
+.bullets li::marker { color: var(--line-strong); }
+
+.more { display: inline-block; margin-top: 14px; font-size: 0.95rem; font-weight: 600; color: var(--accent-text); }
+.more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 24px 0; }
+}

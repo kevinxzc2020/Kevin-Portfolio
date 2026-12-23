@@ -1,4 +1,4 @@
-import styles from './Experience.module.css'
+import styles from './Ledger.module.css'
 
 const jobs = [
   {
@@ -7,6 +7,7 @@ const jobs = [
     period: 'Aug 2026 — Present',
     current: true,
     bullets: [],
+    more: 'See the e-commerce platform and EvoCoat app',
   },
   {
     role: 'Operations Support & Data Specialist',
@@ -38,50 +39,36 @@ const jobs = [
 
 export default function Experience() {
   return (
-    <section id="experience" className={styles.section}>
-      <div className={`${styles.header} reveal`}>
-        <div className="section-label">Where I&apos;ve worked</div>
+    <section id="experience" className={`${styles.section} ${styles.tinted}`}>
+      <div className="reveal">
         <h2 className="section-title">Experience</h2>
         <p className="section-desc">
           Work since graduating from UCF Computer Science in 2022.
         </p>
       </div>
 
-      <div className={styles.timeline}>
-        {jobs.map((job, i) => (
-          <div
-            key={`${job.company}-${i}`}
-            className={`${styles.item} reveal`}
-            style={{ transitionDelay: `${Math.min(i * 0.08, 0.4)}s` }}
-          >
-            <div className={styles.lineCol}>
-              <div className={`${styles.dot} ${job.current ? styles.dotCurrent : ''}`} />
-              {i < jobs.length - 1 && <div className={styles.connector} />}
+      <div className={styles.list}>
+        {jobs.map(job => (
+          <article key={job.role} className={`${styles.row} reveal`}>
+            <div className={styles.aside}>
+              {job.period}
+              {job.current
+                ? <span className={styles.current}>Current</span>
+                : <span className={styles.kind}>{job.type}</span>}
             </div>
-
-            <div className={`${styles.content} ${job.current ? styles.contentCurrent : ''}`}>
-              <div className={styles.meta}>
-                <span className={styles.period}>{job.period}</span>
-                {(job.type || job.current) && (
-                  <span className={`${styles.badge} ${job.current ? styles.badgeCurrent : ''} ${job.type === 'Short-term' ? styles.badgeShort : ''}`}>
-                    {job.current && <span className={styles.badgeDot} />}
-                    {job.type || 'Current'}
-                  </span>
-                )}
-              </div>
-              <h3 className={styles.role}>{job.role}</h3>
-              <p className={styles.company}>
+            <div>
+              <h3 className={styles.title}>{job.role}</h3>
+              <p className={styles.sub}>
                 {job.company}{job.location && <> · {job.location}</>}
               </p>
               {job.bullets.length > 0 && (
                 <ul className={styles.bullets}>
-                  {job.bullets.map((b, j) => (
-                    <li key={j} className={styles.bullet}>{b}</li>
-                  ))}
+                  {job.bullets.map(b => <li key={b}>{b}</li>)}
                 </ul>
               )}
+              {job.more && <a href="#work" className={styles.more}>{job.more}</a>}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

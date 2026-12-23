@@ -30,7 +30,7 @@
 }
 
 .tagline {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--muted);
   max-width: 280px;
   line-height: 1.6;
@@ -43,7 +43,7 @@
 }
 
 .socialLink {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--muted);
   transition: color 0.2s;
@@ -65,7 +65,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--muted);
   font-weight: 500;
 }
@@ -74,7 +74,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--muted);
   font-weight: 500;
 }
@@ -101,22 +101,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  font-size: 0.73rem;
+  font-size: 0.9rem;
   color: var(--muted);
   flex-wrap: wrap;
-}
-
-.hint {
-  opacity: 0.4;
-  font-size: 0.7rem;
-  transition: opacity 0.3s, letter-spacing 0.3s;
-  cursor: default;
-  letter-spacing: 0.1px;
-}
-
-.hint:hover {
-  opacity: 0.9;
-  letter-spacing: 0.4px;
 }
 
 @media (max-width: 600px) {

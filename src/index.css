@@ -16,13 +16,16 @@
   --accent-text: #002FA7;
   --text: #05080f;
   --muted: #6b7280;
-  --radius: 18px;
+  --radius: 14px;
+  --tint: rgba(0, 47, 167, 0.05);
+  --line-strong: rgba(0, 47, 167, 0.28);
+  --shot-shadow: 0 18px 44px rgba(5, 16, 60, 0.16);
   --nav-bg: rgba(255, 255, 255, 0.88);
 
   /* Layout */
   --max-content: 1200px;
   --side-pad: max(clamp(20px, 5%, 72px), calc((100% - var(--max-content)) / 2));
-  --section-v: clamp(48px, 6vw, 80px);
+  --section-v: clamp(56px, 8vw, 104px);
 }
 
 [data-theme="dark"] {
@@ -34,6 +37,9 @@
   --muted: #a2aec2;
   --accent-text: #8fadff;
   --nav-bg: rgba(15, 17, 23, 0.88);
+  --tint: rgba(143, 173, 255, 0.08);
+  --line-strong: rgba(143, 173, 255, 0.4);
+  --shot-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
 }
 
 html {
@@ -89,49 +95,52 @@ a {
   background-clip: text;
 }
 
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  margin-bottom: 12px;
-}
-
-.section-label::before {
-  content: '';
-  display: inline-block;
-  width: 22px;
-  height: 1.5px;
-  background: var(--accent-text);
-  flex-shrink: 0;
-}
-
 .section-title {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  font-weight: 900;
-  letter-spacing: -2px;
-  line-height: 1.1;
-  margin-bottom: 10px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin-bottom: 12px;
   color: var(--text);
+  text-wrap: balance;
 }
 
 .section-desc {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 1.05rem;
   max-width: 60ch;
-  line-height: 1.75;
-  margin: 0 0 32px;
+  line-height: 1.7;
+  margin: 0 0 40px;
+  text-wrap: pretty;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
 }
 
 /* ─── Reveal animation ─── */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .reveal.visible {
@@ -139,12 +148,17 @@ a {
   transform: translateY(0);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
 /* ─── Buttons ─── */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 30px;
+  padding: 13px 22px;
   border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 700;
@@ -158,43 +172,21 @@ a {
 .btn-primary {
   background: var(--accent1);
   color: #fff;
-  box-shadow: 0 6px 28px rgba(0, 47, 167, 0.28);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
   background: var(--accent2);
-  box-shadow: 0 12px 36px rgba(0, 47, 167, 0.42);
 }
 
 .btn-ghost {
   background: transparent;
   color: var(--text);
-  border: 1.5px solid rgba(0, 47, 167, 0.2);
+  border: 1px solid var(--line-strong);
 }
 
 .btn-ghost:hover {
-  background: rgba(0, 47, 167, 0.05);
-  border-color: var(--accent1);
-  transform: translateY(-2px);
-}
-
-/* ─── Tag / Pill ─── */
-.tag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(0, 47, 167, 0.07);
-  color: var(--accent-text);
-  border: 1px solid rgba(0, 47, 167, 0.14);
-  letter-spacing: 0.2px;
-}
-
-.tag.alt {
-  background: rgba(0, 47, 167, 0.03);
-  color: var(--muted);
-  border-color: rgba(0, 0, 0, 0.08);
+  background: var(--tint);
+  border-color: var(--accent-text);
 }
 
 /* ─── Divider ─── */
