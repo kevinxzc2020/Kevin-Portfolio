@@ -77,6 +77,21 @@ const work = [
     link: { href: 'https://pico-pico-nine.vercel.app', label: 'View preview' },
   },
   {
+    eyebrow: 'Demo project',
+    title: 'Miyaji Sushi & Hibachi',
+    subtitle: 'Restaurant website with online pickup ordering',
+    role: 'Design & development',
+    status: 'Live demo',
+    image: { src: '/miyaji-preview.jpg', alt: 'Miyaji Sushi & Hibachi home page with a brush-stroke hero' },
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+    highlights: [
+      'An ink-brush visual design with a seasonal menu, omakase, sushi bar, and hibachi sections.',
+      'A full menu page and a pickup ordering flow with a cart.',
+      'Structured restaurant data for search, and a responsive layout.',
+    ],
+    link: { href: 'https://miyaji-sushi-demo.vercel.app/', label: 'View demo' },
+  },
+  {
     eyebrow: '3H Pharmaceuticals',
     title: 'Corporate Website',
     role: 'Website development · May–Aug 2026',
@@ -183,7 +198,7 @@ export default function Projects() {
       <Group
         id="work"
         title="Company & client work"
-        desc="Development at National Supplys Co. and 3H Pharmaceuticals, plus a client website."
+        desc="Development at National Supplys Co. and 3H Pharmaceuticals, plus a client website and a restaurant demo."
         projects={work}
       />
       <Group
