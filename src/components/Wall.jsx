@@ -9,7 +9,7 @@ const order = (i, now) => (i < now ? 'gone' : i === now ? 'now' : 'next')
 
 /* One wall, one screen, one phone. They stay in the window while the text on the left goes by, and show
    whatever it is talking about. */
-export default function Wall({ at, reach, up, wall, onLit }) {
+export default function Wall({ at, reach, up, set, wall }) {
   const [met, setMet] = useState(false) // his picture has arrived
   const { paint, pose = 'pair', href } = scenes[at]
   const trio = scenes.findIndex(s => s.pose === 'trio')
@@ -29,7 +29,7 @@ export default function Wall({ at, reach, up, wall, onLit }) {
   return (
     <div id="wall" ref={wall} className={styles.wall} data-pose={up ? pose : 'empty'} data-paint={paint}>
       {scenes.map((s, i) => <span key={s.id} className={styles.paint} data-paint={s.paint} data-state={order(i, at)} />)}
-      <Daylight onLit={onLit} />
+      <Daylight wait={!set} />
       <div className={styles.set}>
         <Screen className={`${styles.object} ${styles.screen}`} {...stack('desk')} />
         <Phone className={`${styles.object} ${styles.side} ${styles.left}`} pages={side(scenes[trio].left)} />

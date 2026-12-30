@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import About from './About'
 import Hero from './Hero'
 import Projects from './Projects'
@@ -15,8 +15,8 @@ export default function Show() {
   const wide = useWide()
   const [at, setAt] = useState(0)
   const [reach, setReach] = useState(1) // pictures are fetched up to this scene
-  const [lit, setLit] = useState(false)
-  const [up, setUp] = useState(false)
+  const [up, setUp] = useState(false) // the screen and the phone are on their way
+  const [set, setSet] = useState(false) // and all but there
   const words = useRef(null)
   const wall = useRef(null)
 
@@ -92,21 +92,24 @@ export default function Show() {
     }
   }, [wide, at, reach])
 
-  // First the wall, then the sun on it, then the screen and the phone, once both have something to show
-  const onLit = useCallback(() => setLit(true), [])
+  // First the words and the wall, then the screen and the phone, once both have something to show, and then the sun
   useEffect(() => {
     if (!wide) return
-    const id = setTimeout(() => setUp(true), 1200)
-    return () => clearTimeout(id)
+    const late = setTimeout(() => setUp(true), 1200)
+    const first = [...wall.current.querySelectorAll('img[data-scene="0"]')]
+    const beat = new Promise(r => setTimeout(r, 200))
+    let live = true
+    Promise.all([beat, ...first.map(i => i.decode().catch(() => {}))]).then(() => live && setUp(true))
+    return () => {
+      live = false
+      clearTimeout(late)
+    }
   }, [wide])
   useEffect(() => {
-    if (!wide || !lit) return
-    let live = true
-    const first = [...wall.current.querySelectorAll('img[data-scene="0"]')]
-    const beat = new Promise(r => setTimeout(r, 350))
-    Promise.all([beat, ...first.map(i => i.decode().catch(() => {}))]).then(() => live && setUp(true))
-    return () => { live = false }
-  }, [wide, lit])
+    if (!up) return
+    const id = setTimeout(() => setSet(true), 850)
+    return () => clearTimeout(id)
+  }, [up])
 
   return (
     <div className={styles.show}>
@@ -115,7 +118,7 @@ export default function Show() {
         <Projects pictures={!wide} />
         <About picture={!wide} />
       </div>
-      {wide && <Wall at={at} reach={reach} up={up} wall={wall} onLit={onLit} />}
+      {wide && <Wall at={at} reach={reach} up={up} set={set} wall={wall} />}
     </div>
   )
 }

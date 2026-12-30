@@ -151,7 +151,7 @@ function paintFronds() {
   const S = 1024
   const cv = document.createElement('canvas')
   cv.width = cv.height = S
-  const c = cv.getContext('2d')
+  const c = cv.getContext('2d', { willReadFrequently: true })
   if (!c) return null
   c.fillStyle = '#000'
   c.fillRect(0, 0, S, S)
@@ -220,6 +220,7 @@ export function daylight(canvas, options = {}) {
   function build() {
     ready = false
     const prog = gl.createProgram()
+    const later = gl.getExtension('KHR_parallel_shader_compile') // only works for what is linked after this line
     for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
       const s = gl.createShader(type)
       gl.shaderSource(s, src)
@@ -227,7 +228,6 @@ export function daylight(canvas, options = {}) {
       gl.attachShader(prog, s)
     }
     gl.linkProgram(prog)
-    const later = gl.getExtension('KHR_parallel_shader_compile')
     const art = paintFronds()
     const check = () => {
       if (stopped || gl.isContextLost()) return

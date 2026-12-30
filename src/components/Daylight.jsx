@@ -18,24 +18,44 @@ function sunrise() {
   return { canvas, lit }
 }
 
+// The first canvas of its kind can hold a page up for half a second while the graphics card wakes.
+// Nobody notices when nothing moves, so it waits for a pause in the scrolling.
+function pause() {
+  return new Promise(done => {
+    const end = () => {
+      clearTimeout(quiet)
+      clearTimeout(late)
+      window.removeEventListener('scroll', again)
+      done()
+    }
+    const again = () => {
+      clearTimeout(quiet)
+      quiet = setTimeout(end, 250)
+    }
+    let quiet = setTimeout(end, 250)
+    const late = setTimeout(end, 4000)
+    window.addEventListener('scroll', again, { passive: true })
+  })
+}
+
 /* Sunlight through palm fronds, the way it falls in Orlando at this time of day */
-export default function Daylight({ onLit }) {
+export default function Daylight({ wait = false }) {
   const wide = useWide()
   const wall = useRef(null)
 
   useEffect(() => {
+    if (wide && wait) return
     const el = wall.current
     let gone = false
-    const show = how => {
-      if (gone) return
-      el.dataset.lit = how
-      onLit?.()
-    }
+    let close = false
+    const show = how => { if (!gone) el.dataset.lit = how }
     // A phone gets a still picture: its battery is worth more than the breeze
     if (!wide) show('still')
-    // The sun also leaves the page time to be painted first
-    const near = new IntersectionObserver(([{ isIntersecting }]) => {
-      if (!isIntersecting) return
+    const near = new IntersectionObserver(async entries => {
+      close = entries.at(-1).isIntersecting
+      if (!close) return
+      if (!sun) await pause()
+      if (gone || !close) return
       sun ??= sunrise()
       if (!sun.canvas) return show('still')
       if (sun.canvas.parentNode !== el) el.append(sun.canvas)
@@ -47,7 +67,7 @@ export default function Daylight({ onLit }) {
       near.disconnect()
       delete el.dataset.lit
     }
-  }, [wide, onLit])
+  }, [wide, wait])
 
   return <span ref={wall} className={styles.light} aria-hidden="true" />
 }
