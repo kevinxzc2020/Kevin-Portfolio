@@ -1,70 +1,38 @@
-.section { background: var(--bg); padding: var(--section-v) var(--side-pad); }
-
-.group { scroll-margin-top: 90px; }
-.group + .group { margin-top: 72px; }
-.groupHeader { margin-bottom: 24px; }
-.groupHeader h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
-.groupHeader p { color: var(--muted); }
-
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-.card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+/* Beside the wall the pictures say it already. Where they are stacked, it parts the first product from the
+   picture above it. */
+@media (min-width: 861px) {
+  .heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
-.shot { display: block; overflow: hidden; border-bottom: 1px solid var(--border); }
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top;
-  transition: transform 0.4s ease;
+.name {
+  margin-left: -0.03em;
+  font-family: var(--heading);
+  font-size: clamp(1.875rem, 3vw, 2.625rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.034em;
 }
-.shot:hover img { transform: scale(1.02); }
+.note { margin-top: 6px; color: var(--soft); }
+.lead { max-width: 29em; margin-top: 22px; }
+.points, .built { max-width: 32em; color: var(--soft); font-size: 0.9688rem; line-height: 1.58; }
+.points { display: grid; gap: 9px; margin-top: 18px; }
+.built { margin-top: 18px; }
+.visit { margin-top: 10px; }
 
-.body { display: flex; flex: 1; flex-direction: column; padding: 26px 28px 28px; }
-.three .body { padding: 24px; }
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 16px;
-  margin-bottom: 12px;
-  font-size: 0.87rem;
-  color: var(--muted);
+@media (max-width: 860px) {
+  .heading { padding: clamp(64px, 13vw, 96px) var(--m) 0; }
+  .project { padding-top: clamp(56px, 12vw, 88px); }
+  .heading + .project { scroll-margin-top: -40px; padding-top: clamp(22px, 4.5vw, 32px); }
+  .words { max-width: 640px; padding: 26px var(--m) 0; box-sizing: content-box; }
+  .lead { margin-top: 14px; }
+  .points, .built { margin-top: 14px; }
+  .visit { margin-top: 4px; }
 }
-.status { font-weight: 600; color: var(--accent-text); }
 
-.title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.3; }
-.three .title { font-size: 1.2rem; }
-.subtitle { margin-top: 2px; font-weight: 600; }
-.role { margin-top: 2px; font-size: 0.92rem; color: var(--muted); }
-.award { margin-top: 2px; font-size: 0.92rem; font-weight: 600; color: var(--accent-text); }
-
-.desc, .highlights { margin-top: 14px; font-size: 0.95rem; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
-.highlights { padding-left: 18px; }
-.highlights li + li { margin-top: 6px; }
-.highlights li::marker { color: var(--line-strong); }
-
-.footer { margin-top: auto; padding-top: 22px; }
-.link { display: inline-block; margin-top: 18px; font-size: 0.95rem; font-weight: 600; color: var(--accent-text); }
-.link:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-@media (max-width: 1000px) { .three { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .body { padding: 22px; }
-  .group + .group { margin-top: 56px; }
+/* A tablet held upright has room for the name beside what there is to say about it */
+@media (min-width: 620px) and (max-width: 860px) {
+  .words { display: grid; grid-template: auto 1fr / 4fr 7fr; column-gap: 32px; max-width: none; box-sizing: border-box; }
+  .story { grid-area: 1 / 2 / span 2; }
+  .lead { margin-top: 4px; }
+  .visit { justify-self: start; align-self: start; }
 }
-@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } }

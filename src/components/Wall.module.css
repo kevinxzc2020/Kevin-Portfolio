@@ -1,0 +1,103 @@
+/* ─── The wall ─── */
+.wall {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  container-type: size;
+  background: none;
+}
+
+/* Every colour lies over the one before, and is drawn up from the floor when its product arrives */
+.paint {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.05s cubic-bezier(0.3, 0.05, 0.12, 1);
+}
+.paint[data-state='next'] { transform: translateY(100%); }
+
+/* ─── What stands in front of it ───
+   Sizes and places are worked out from the part of the wall below the navigation, by the middle of each object:
+   (--sx, --sy) for the screen, (--px, --py) for the phone. */
+.set {
+  position: absolute;
+  inset: 0;
+  --h: calc(100cqh - var(--nav));
+  /* The screen hangs high, the phone stands low in front of it */
+  --sw: 104cqw;
+  --pw: min(49cqw, 0.33 * var(--h));
+  --sx: calc(8cqw + 0.5 * var(--sw));
+  --sy: calc(var(--nav) + 0.06 * var(--h) + 0.3125 * var(--sw));
+  --px: calc(91cqw - 0.5 * var(--pw));
+  --py: calc(100cqh - 0.075 * var(--h) - 1.045 * var(--pw));
+}
+
+/* A wider wall leaves the phone more of the height than of the width */
+@container (min-aspect-ratio: 17 / 20) {
+  .set {
+    --sw: 98cqw;
+    --pw: calc(0.35 * var(--h));
+    --sy: calc(var(--nav) + 0.05 * var(--h) + 0.3125 * var(--sw));
+    --py: calc(100cqh - 0.055 * var(--h) - 1.045 * var(--pw));
+  }
+}
+
+/* A wide, low wall shows both whole, as one centred group */
+@container (min-aspect-ratio: 6 / 5) {
+  .set {
+    --sw: calc(1.16 * var(--h));
+    --sx: calc(50cqw - 0.03 * var(--h));
+    --px: calc(50cqw + 0.61 * var(--h) - 0.5 * var(--pw));
+    --py: calc(var(--nav) + 0.535 * var(--h));
+  }
+}
+
+.object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 1.1s cubic-bezier(0.26, 0.06, 0.1, 1);
+  will-change: transform;
+}
+.screen { width: var(--sw); transform: translate3d(calc(var(--sx) - 50%), calc(var(--sy) - 50%), 0); }
+.phone { width: var(--pw); transform: translate3d(calc(var(--px) - 50%), calc(var(--py) - 50%), 0); }
+
+/* Lower, where the phone would stand in front of the headline. On a narrow wall it hangs below it anyway. */
+@container (min-aspect-ratio: 13 / 20) {
+  [data-pose='low'] .set { --py: calc(100cqh + 0.1 * var(--h) - 1.045 * var(--pw)); }
+}
+
+/* Three phones for the app: the one that was already there steps to the middle */
+.side {
+  --off: min(27cqw, 0.94 * var(--pw));
+  width: calc(0.82 * var(--pw));
+  transform: translate3d(calc(50cqw + var(--k) * var(--off) - 50%), calc(110cqh + var(--d)), 0);
+}
+.left { --k: -1; --d: 0cqh; }
+.right { --k: 1; --d: 16cqh; }
+
+[data-pose='trio'] .set { --sx: calc(104cqw + 0.5 * var(--sw)); --px: 50cqw; --py: calc(var(--nav) + 0.49 * var(--h)); }
+[data-pose='trio'] .side { transform: translate3d(calc(50cqw + var(--k) * var(--off) - 50%), calc(var(--py) - 50%), 0); }
+
+/* And at the end the one who made it all. He is already standing there and the last colour uncovers him as it
+   rises: the window he is seen through moves up with it, while he moves down in it by the same amount. */
+.person,
+.person > span {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.05s cubic-bezier(0.3, 0.05, 0.12, 1);
+  will-change: transform;
+}
+.person { overflow: hidden; transform: translateY(100%); pointer-events: none; }
+.person > span { transform: translateY(-100%); }
+[data-pose='person'] .person[data-ready],
+[data-pose='person'] .person[data-ready] > span { transform: none; }
+.figure { width: min(94cqw, 78cqh); }
+[data-pose='person'] .set { --sx: calc(104cqw + 0.5 * var(--sw)); --py: calc(106cqh + 1.045 * var(--pw)); }
+
+/* Before the first picture is ready the wall is bare */
+[data-pose='empty'] .set { --sy: calc(100cqh + 0.34 * var(--sw)); --py: calc(112cqh + 1.045 * var(--pw)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .paint, .object, .person, .person > span { transition: none; }
+}

@@ -1,0 +1,22 @@
+.figure {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  aspect-ratio: 863 / 842;
+  filter: drop-shadow(calc(var(--lean) * 5cqw) 2cqw 3.2cqw rgb(var(--cast) / calc(0.42 * var(--cast-k, 1))));
+  transform: translateX(-50%);
+}
+.figure img { width: 100%; height: 100%; }
+
+/* The palm light falls on his jacket as well: masked with his own outline, and faded out below the face */
+.figure[data-lit]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/light.webp') 30% 0 / 128% auto;
+  mix-blend-mode: soft-light;
+  -webkit-mask: linear-gradient(transparent 66%, #000 82%), url('/kevin-cutout.webp') 0 0 / 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(transparent 66%, #000 82%), url('/kevin-cutout.webp') 0 0 / 100% 100%;
+  mask-composite: intersect;
+}

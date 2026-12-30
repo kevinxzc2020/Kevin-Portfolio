@@ -1,98 +1,18 @@
+/* On the wall of the section above it */
 .footer {
-  background: var(--bg2);
-  border-top: 1px solid var(--border);
-  padding: 40px var(--side-pad) 24px;
-}
-
-.inner {
-  max-width: var(--max-content);
-  margin: 0 auto;
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 32px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
-}
-
-.left {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.logo {
-  font-size: 1.15rem;
-  font-weight: 900;
-  letter-spacing: -0.5px;
-  color: var(--accent-text);
-}
-
-.tagline {
-  font-size: 0.9rem;
-  color: var(--muted);
-  max-width: 280px;
-  line-height: 1.6;
-}
-
-.socials {
-  display: flex;
-  gap: 16px;
-  margin-top: 4px;
-}
-
-.socialLink {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--muted);
-  transition: color 0.2s;
-  letter-spacing: 0.2px;
-}
-
-.socialLink:hover {
-  color: var(--accent-text);
-}
-
-.right {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: flex-end;
-}
-
-.location {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.9rem;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.clock {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.bottom {
-  max-width: var(--max-content);
-  margin: 20px auto 0;
-  display: flex;
+  align-content: end;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  font-size: 0.9rem;
-  color: var(--muted);
-  flex-wrap: wrap;
+  gap: 4px 32px;
+  min-height: var(--foot);
+  margin-top: calc(-1 * var(--foot));
+  padding: 0 var(--m) 36px;
+  font-size: 0.9375rem;
 }
 
-@media (max-width: 600px) {
-  .inner { flex-direction: column; }
-  .right { align-items: flex-start; }
-  .bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
-}
+/* A still picture of the light keeps no time */
+.still,
+:global(main:has(#contact [data-lit='still'])) + .footer .live { display: none; }
+:global(main:has(#contact [data-lit='still'])) + .footer .still { display: block; }

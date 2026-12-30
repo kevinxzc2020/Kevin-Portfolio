@@ -1,67 +1,34 @@
+import Picture from './Picture'
+import Portrait from './Portrait'
+import Text from './Text'
 import styles from './About.module.css'
+import show from './Show.module.css'
 
-const facts = [
-  { label: 'Development focus', value: 'Web + Mobile' },
-  { label: 'Based in', value: 'Orlando, Florida' },
-  { label: 'Computer Science', value: "UCF, class of '22" },
-]
-
-const hobbies = [
-  { label: 'Badminton', sub: 'SenYu founder' },
-  { label: 'Fitness', sub: 'Strength training' },
-  { label: 'Photography', sub: 'Landscapes & portraits' },
-  { label: 'Spanish', sub: 'Currently learning' },
-  { label: 'Travel', sub: 'Japan · Hawaii' },
-  { label: 'Side projects', sub: 'Quick builds with AI' },
-]
-
-export default function About() {
+export default function About({ picture }) {
   return (
-    <section id="about" className={styles.section}>
-      <div className={styles.grid}>
-        <img
-          src="/kevin-portrait.jpg"
-          alt="Kevin Xu"
-          width="859"
-          height="1074"
-          className={`${styles.portrait} reveal`}
-        />
-
-        <div className="reveal">
-          <h2 className="section-title">
-            Full-Stack Dev.<br />Problem Solver.
-          </h2>
-          <p className={styles.bio}>
-            I&apos;m <strong>Zhichen (Kevin) Xu</strong> — a full-stack developer
-            based in Orlando, FL. I studied Computer Science at UCF and now work
-            as a Junior Software Engineer at National Supplys Co., building
-            e-commerce software and mobile applications.
-          </p>
-          <p className={styles.bio}>
-            Outside my company work, I continue developing SenYu and operate
-            Clocodile as a business. My work spans interfaces, APIs, databases,
-            payments, and the day-to-day needs of running a product.
-          </p>
-
-          <dl className={styles.facts}>
-            {facts.map(f => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <h3 className={styles.hobbiesTitle}>Outside of work</h3>
-          <ul className={styles.hobbies}>
-            {hobbies.map(h => (
-              <li key={h.label}>
-                <span className={styles.hobby}>{h.label}</span>
-                <span className={styles.hobbySub}>{h.sub}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <section id="about" data-step className={`${show.step} ${styles.about}`}>
+      {picture && (
+        <Picture id="about">
+          <Portrait src="/kevin-cutout.webp" alt="Kevin Xu in a navy suit and tie, in front of a sunlit wall" loading="lazy" className={styles.person} />
+        </Picture>
+      )}
+      <div className={styles.words}>
+        <h2 className="section">I write software, and I run a business on it.</h2>
+        <p className={`lead ${styles.lead}`}>
+          <Text>
+            I’m Zhichen (Kevin) Xu, a full-stack developer based in Orlando, Florida. I studied Computer Science at UCF, class of ’22, and now work as a Junior Software Engineer at National Supplys Co., building e-commerce software and mobile applications.
+          </Text>
+        </p>
+        <p className="soft">
+          <Text>
+            Outside my company work, I continue developing SenYu and operate Clocodile as a business. My work covers web and mobile: interfaces, APIs, databases, payments, and the day-to-day needs of running a product.
+          </Text>
+        </p>
+        <p className="soft">
+          <Text>
+            Away from work it’s badminton, strength training, landscape and portrait photography, learning Spanish, travel in Japan and Hawaii, and quick side projects built with AI.
+          </Text>
+        </p>
       </div>
     </section>
   )

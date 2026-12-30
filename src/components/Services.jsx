@@ -1,70 +1,53 @@
+import Text from './Text'
 import styles from './Services.module.css'
 
 const services = [
   {
-    title: 'Static Landing Page',
-    desc: 'A clean, responsive static site — no backend, no CMS. Good for a small business homepage, personal portfolio, or event page. Built with HTML/CSS/JS or React.',
-    features: ['Fully responsive (mobile + desktop)', 'Contact form (email-based)', 'Fast load, clean code', 'Deployed & live'],
+    title: 'Static landing page',
     price: 'Starting from $150',
+    desc: 'A clean, responsive static site, with no backend and no CMS. Good for a small business homepage, a personal portfolio, or an event page. Built with HTML, CSS, and JavaScript, or React.',
+    features: ['Fully responsive on mobile and desktop', 'Email-based contact form', 'Fast load, clean code', 'Deployed and live'],
     cta: 'Get a quote',
   },
   {
-    title: 'Full-Stack Web App',
-    desc: 'A simple web app with a real backend — user login, a database, and basic CRUD operations. Good for straightforward tools or small internal projects. Built with React, Node.js, and MongoDB.',
-    features: ['User registration & login', 'Database (MongoDB)', 'Basic REST API', 'Deployed & hosted'],
+    title: 'Full-stack web app',
     price: 'Discuss scope first',
+    desc: 'A simple web app with a real backend: user login, a database, and basic CRUD operations. Good for straightforward tools or small internal projects. Built with React, Node.js, and MongoDB.',
+    features: ['User registration and login', 'MongoDB database', 'Basic REST API', 'Deployed and hosted'],
     cta: 'Tell me what you need',
   },
   {
-    title: 'Private Car Service — Clocodile',
-    desc: 'My own private ride service in Orlando and beyond. Check your price online, confirm the details, and book in advance. Mainly available on weekends.',
-    features: ['MCO airport transfers', 'Disney & Universal theme parks', 'Port Canaveral and Gainesville rides', 'Chinese & English support'],
+    title: 'Private car service',
     price: 'Instant online price',
+    desc: 'Clocodile is my own private ride service in Orlando and beyond. Check your price online, confirm the details, and book in advance. Mainly available on weekends.',
+    features: ['MCO airport transfers', 'Disney and Universal theme parks', 'Port Canaveral and Gainesville rides', 'Chinese and English support'],
     cta: 'Book a ride',
     href: 'https://clocoexp.com',
-    wide: true,
   },
 ]
 
 export default function Services() {
   return (
     <section id="services" className={styles.section}>
-      <div className="reveal">
-        <h2 className="section-title">Services</h2>
-        <p className="section-desc">
-          I take on freelance web projects, from simple landing pages to full marketplace apps, and I run
-          Clocodile, a private car service in Orlando. Web projects are scoped individually; reach out and
-          we&apos;ll figure out what fits.
+      <div className={`grid ${styles.intro}`}>
+        <h2 className="section">Services</h2>
+        <p className="lead soft">
+          I take on freelance web projects, from simple landing pages to full marketplace apps. Each one gets a clear
+          scope, with pricing discussed upfront, before any work starts.
         </p>
       </div>
 
-      <div className={styles.grid}>
+      <div className={styles.list}>
         {services.map(s => (
-          <article key={s.title} className={`${styles.card} ${s.wide ? styles.wide : ''} reveal`}>
-            <div>
-              <h3 className={styles.title}>{s.title}</h3>
-              <p className={styles.desc}>{s.desc}</p>
-            </div>
-            <ul className={styles.features}>
-              {s.features.map(f => <li key={f}>{f}</li>)}
-            </ul>
-            <div className={styles.footer}>
-              <span className={styles.price}>{s.price}</span>
-              <a
-                href={s.href || '#contact'}
-                {...(s.href && { target: '_blank', rel: 'noreferrer' })}
-                className={`btn ${s.wide ? 'btn-primary' : 'btn-ghost'}`}
-              >
-                {s.cta}
-              </a>
-            </div>
+          <article key={s.title} className={styles.service}>
+            <h3 className="title">{s.title}</h3>
+            <p className={styles.price}>{s.price}</p>
+            <p className={styles.desc}><Text>{s.desc}</Text></p>
+            <ul>{s.features.map(f => <li key={f}><Text>{f}</Text></li>)}</ul>
+            <a href={s.href || '#contact'} {...(s.href && { target: '_blank', rel: 'noreferrer' })} className={`btn quiet ${styles.act}`}>{s.cta}</a>
           </article>
         ))}
       </div>
-
-      <p className={`${styles.note} reveal`}>
-        Web project pricing is always discussed upfront — no surprises. I&apos;ll give you a clear scope before any work starts.
-      </p>
     </section>
   )
 }

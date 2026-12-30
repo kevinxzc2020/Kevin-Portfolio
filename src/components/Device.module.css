@@ -1,0 +1,129 @@
+.mount { display: block; container-type: inline-size; }
+
+/* ─── A page on a screen ─── the next one slides up over the last, which gives way a little */
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: transform 0.95s cubic-bezier(0.3, 0.05, 0.12, 1);
+  will-change: transform;
+}
+.page[data-state='next'] { transform: translateY(100.5%); }
+.page[data-state='gone'] { transform: translateY(-16%); }
+.page img { width: 100%; height: auto; }
+
+/* ─── Flat screen ─── a page, seen straight on */
+.panel {
+  position: relative;
+  display: block;
+  border-radius: min(1.1cqw, 10px);
+}
+
+.glass {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 8 / 5;
+  border-radius: inherit;
+  isolation: isolate;
+}
+
+/* A hair of shade along the edge keeps white pages off pale walls */
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(var(--cast, 40 48 44) / 0.1);
+  pointer-events: none;
+}
+
+.cast {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.panel .cast {
+  box-shadow:
+    0 min(0.2cqw, 2px) min(0.4cqw, 4px) rgb(var(--cast) / calc(0.12 * var(--cast-k, 1))),
+    calc(var(--lean) * 1cqw) min(1cqw, 9px) min(2.2cqw, 20px) rgb(var(--cast) / calc(0.14 * var(--cast-k, 1))),
+    calc(var(--lean) * 5cqw) min(3.6cqw, 36px) min(6.4cqw, 64px) rgb(var(--cast) / calc(0.24 * var(--cast-k, 1)));
+}
+
+/* ─── Phone ───
+   A black glass front in a metal band. The band is a border, so the glass inside it stays one shape. */
+.phone {
+  position: relative;
+  display: block;
+  border-radius: 16.6cqw;
+}
+
+.phone .cast {
+  box-shadow:
+    0 0.8cqw 2cqw rgb(var(--cast) / calc(0.18 * var(--cast-k, 1))),
+    calc(var(--lean) * 5cqw) 5cqw 9cqw rgb(var(--cast) / calc(0.2 * var(--cast-k, 1))),
+    calc(var(--lean) * 20cqw) 15cqw 28cqw rgb(var(--cast) / calc(0.32 * var(--cast-k, 1)));
+}
+
+.body {
+  position: relative;
+  display: block;
+  padding: 2.7cqw;
+  border: 1.05cqw solid transparent;
+  border-radius: 16.6cqw;
+  background:
+    linear-gradient(#040507, #040507) padding-box,
+    linear-gradient(96deg, #6b7078 0%, #b4b9c0 5%, #8b9097 13%, #72777e 50%, #868b92 87%, #c3c7cc 95%, #5d6168 100%) border-box;
+}
+
+/* Volume keys on the left, power key on the right */
+.body::before,
+.body::after {
+  content: '';
+  position: absolute;
+  width: 0.8cqw;
+  background: linear-gradient(90deg, #5d6168, #b9bdc2);
+  border-radius: 0.8cqw 0 0 0.8cqw;
+}
+.body::before { left: -1.75cqw; top: 25%; height: 7%; box-shadow: 0 17.5cqw 0 #868b92; }
+.body::after { right: -1.75cqw; top: 29%; height: 11%; transform: scaleX(-1); }
+
+.screen {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 390 / 846;
+  border-radius: 13cqw;
+  isolation: isolate;
+}
+
+/* A website leaves the status area to the phone, in its own colour, and scrolls away under it */
+.page[data-bar] { padding-top: 13.2cqw; }
+.page[data-bar]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 13.2cqw;
+  background: var(--bar);
+}
+
+.island {
+  position: absolute;
+  left: 50%;
+  top: 5.6cqw;
+  width: 27cqw;
+  height: 7.8cqw;
+  border-radius: 4cqw;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+/* Continuous corners, the way hardware is actually milled, where the browser can draw them */
+@supports (corner-shape: superellipse(1.5)) {
+  .phone, .phone .cast, .body { corner-shape: superellipse(1.5); border-radius: 22.4cqw; }
+  .screen { corner-shape: superellipse(1.5); border-radius: 17.4cqw; }
+}
+
+@media (prefers-reduced-motion: reduce) { .page { transition: none; } }

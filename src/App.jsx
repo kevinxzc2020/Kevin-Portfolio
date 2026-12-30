@@ -1,56 +1,40 @@
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Education from './components/Education'
-import Projects from './components/Projects'
-import Experience from './components/Experience'
+import Show from './components/Show'
+import Background from './components/Background'
 import Skills from './components/Skills'
 import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import ScrollToTop from './components/ScrollToTop'
-import CursorGlow from './components/CursorGlow'
 import DownloadStats from './components/DownloadStats'
+import { useSky } from './utils/sky'
 
-function App() {
-  // Scroll reveal
+export default function App() {
+  useSky()
+
+  // A link like kevinxu.dev/#contact is opened before the page is there to scroll in, and once more when its fonts
+  // have settled. After a reload the browser goes back to where it was by itself.
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.05, rootMargin: '0px 0px -40px 0px' }
-    )
-    els.forEach(el => observer.observe(el))
-    return () => observer.disconnect()
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (!target || window.scrollY > 4) return
+    const go = () => target.scrollIntoView({ behavior: 'instant' })
+    go()
+    const y = window.scrollY
+    document.fonts?.ready.then(() => { if (Math.abs(window.scrollY - y) < 80) go() })
   }, [])
 
   return (
     <>
-      <CursorGlow />
       <Navbar />
       <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
+        <Show />
+        <Background />
         <Skills />
-        <Education />
         <Services />
         <Contact />
       </main>
       <Footer />
-      <ScrollToTop />
       <DownloadStats />
     </>
   )
 }
-
-export default App

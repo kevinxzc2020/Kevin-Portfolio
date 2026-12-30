@@ -1,0 +1,48 @@
+/* Experience, education and skills are one sheet: the subject on the left, dates in the next
+   column, what happened in the last. A fine rule opens each subject. */
+.part { padding-top: clamp(56px, 6vw, 84px); }
+.first { padding-top: calc(1.2 * var(--v)); }
+
+.heading,
+.rows {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(24px, 2.4vw, 32px);
+}
+.heading { grid-column: 1 / span 4; margin-right: calc(-1 * var(--g)); }
+.rows { grid-column: 5 / -1; display: grid; gap: clamp(36px, 3.6vw, 48px); }
+.tight { gap: 20px; }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
+  column-gap: var(--g);
+}
+
+.when { color: var(--soft); font-size: 0.9688rem; line-height: 1.6; }
+article .when { padding-top: 0.3em; }
+.kind { display: block; }
+.kind::first-letter { text-transform: uppercase; }
+
+.place { margin-top: 2px; }
+.points { display: grid; gap: 8px; margin-top: 12px; color: var(--soft); }
+.more { margin-top: 6px; }
+
+.teams { display: grid; gap: 14px; margin-top: 12px; }
+.teams p { color: var(--soft); }
+.teams a, .name { min-height: 32px; }
+.name { display: inline-flex; align-items: center; font-weight: 500; }
+
+@media (max-width: 960px) {
+  .part { display: block; }
+  .heading { margin: 0; }
+  .rows { border: 0; }
+}
+
+@media (max-width: 700px) {
+  .row { display: block; }
+  .kind { display: inline; }
+  .kind::before { content: ', '; }
+  article .when { padding: 0 0 2px; }
+  .tight { gap: 16px; }
+  .teams a, .name { min-height: 44px; }
+}

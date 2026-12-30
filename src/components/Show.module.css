@@ -1,0 +1,15 @@
+@media (min-width: 861px) {
+  /* The wall begins on the sixth of the page's twelve columns */
+  .show { display: grid; grid-template-columns: calc(var(--m) + (100% - 2 * var(--m)) * 5 / 12) minmax(0, 1fr); }
+  .words { padding-left: var(--m); }
+
+  /* One stretch of text, in the middle of the window when its scene is on */
+  .step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 96svh;
+    padding: calc(var(--nav) + 16px) clamp(24px, 2.6vw, 48px) 24px 0;
+  }
+  .step:first-child, .step:last-child { min-height: 100svh; }
+}

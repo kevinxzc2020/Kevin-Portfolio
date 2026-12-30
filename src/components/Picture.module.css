@@ -1,0 +1,34 @@
+.wall {
+  position: relative;
+  overflow: clip;
+  container-type: size;
+  height: clamp(340px, 98vw, 620px);
+}
+/* The same light as on the wall, as a still picture */
+.wall::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/light.webp') top right / cover;
+  opacity: var(--glow);
+}
+
+.screen, .phone, .side { position: absolute; }
+.screen { left: 5cqw; top: 13cqh; width: 98cqw; }
+.phone { right: 7cqw; bottom: 9cqh; width: min(40cqw, 37cqh); }
+/* Low enough to leave the headline on the screen free */
+[data-pose='low'] .phone { bottom: -17cqh; }
+
+[data-pose='trio'] .phone { right: auto; left: 50%; bottom: 10cqh; translate: -50% 0; z-index: 1; }
+[data-pose='trio'] .side { bottom: 17.6cqh; width: min(33cqw, 30cqh); }
+[data-pose='trio'] .side:first-of-type { left: 6cqw; }
+[data-pose='trio'] .side:last-of-type { right: 6cqw; }
+
+/* Tablet: wide enough to show the screen whole */
+@media (min-width: 620px) {
+  .wall { height: clamp(380px, 58vw, 560px); }
+  .screen { left: calc(50cqw - 61cqh); top: 10cqh; width: 116cqh; }
+  .phone { right: calc(50cqw - 61cqh); bottom: 8cqh; }
+  [data-pose='trio'] .side:first-of-type { left: calc(50cqw - 52cqh); }
+  [data-pose='trio'] .side:last-of-type { right: calc(50cqw - 52cqh); }
+}

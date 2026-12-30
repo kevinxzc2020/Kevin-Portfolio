@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import Daylight from './Daylight'
+import ResumeLink from './ResumeLink'
 import styles from './Contact.module.css'
 
 const WECHAT_ID = 'KevinwenHsu'
@@ -7,22 +9,29 @@ const WECHAT_ID = 'KevinwenHsu'
 const FORMSPREE = 'https://formspree.io/f/mzdyvgpb'
 
 const links = [
-  { label: 'Email',    sub: 'zhichenxuucf@gmail.com',    href: 'mailto:zhichenxuucf@gmail.com' },
-  { label: 'Phone',    sub: '321-332-5472',               href: 'tel:3213325472' },
-  { label: 'GitHub',   sub: 'kevinxzc2020',               href: 'https://github.com/kevinxzc2020' },
-  { label: 'LinkedIn', sub: 'zhichenxu041697',            href: 'https://linkedin.com/in/zhichenxu041697' },
+  { label: 'Email', value: 'zhichenxuucf@gmail.com', href: 'mailto:zhichenxuucf@gmail.com' },
+  { label: 'Phone', value: '321-332-5472', href: 'tel:3213325472' },
+  { label: 'LinkedIn', value: 'zhichenxu041697', href: 'https://linkedin.com/in/zhichenxu041697' },
+  { label: 'GitHub', value: 'kevinxzc2020', href: 'https://github.com/kevinxzc2020' },
 ]
 
 export default function Contact() {
-  const [copied, setCopied]   = useState(false)
-  const [status, setStatus]   = useState('idle') // idle | sending | sent | error
-  const [form, setForm]       = useState({ name: '', email: '', message: '' })
+  const [copy, setCopy] = useState('Copy')
+  const wechat = useRef(null)
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
 
-  function copyWeChat() {
-    navigator.clipboard.writeText(WECHAT_ID).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
+  async function copyWeChat() {
+    let done = true
+    try {
+      await navigator.clipboard.writeText(WECHAT_ID)
+    } catch {
+      // Browsers inside other apps may refuse: select the ID and copy it the older way
+      window.getSelection().selectAllChildren(wechat.current)
+      done = document.execCommand('copy')
+    }
+    setCopy(done ? 'Copied' : 'Selected')
+    setTimeout(() => setCopy('Copy'), 2000)
   }
 
   function handleChange(e) {
@@ -50,86 +59,64 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className={styles.section}>
-      <div className={`${styles.header} reveal`}>
-        <h2 className="section-title">Get in touch</h2>
-        <p className="section-desc">
-          Have a project in mind, or just want to say hi? My inbox is always open.
+    <section id="contact" className={styles.section} data-paint="sage">
+      <Daylight />
+      <div className={styles.info}>
+        <h2 className="section">Let’s talk</h2>
+        <p className="lead">
+          I’m open to full-time roles and freelance work. Write about a role, a project, or just to say hi.
         </p>
-      </div>
-
-      <div className={`${styles.layout} reveal`}>
-
-        {/* ── Left: info card ── */}
-        <div className={styles.card}>
-          <h3 className={styles.cardTitle}>
-            Let&apos;s build something<br />great together.
-          </h3>
-          <p className={styles.cardSub}>
-            Open to freelance work and full-time opportunities.
-          </p>
-
-          <div className={styles.links}>
-            {links.map(l => (
-              <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className={styles.linkBtn}>
-                <span className={styles.linkLabel}>{l.label}</span>
-                <span className={styles.linkSub}>{l.sub}</span>
+        <ul className={styles.links}>
+          {links.map(l => (
+            <li key={l.label}>
+              <a href={l.href} {...(l.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}>
+                <span>{l.label}</span>
+                <span>{l.value}</span>
               </a>
-            ))}
-            <button onClick={copyWeChat} type="button" className={styles.linkBtn}>
-              <span className={styles.linkLabel}>WeChat</span>
-              <span className={styles.linkSub}>{copied ? 'Copied!' : `${WECHAT_ID} (copy)`}</span>
+            </li>
+          ))}
+          <li>
+            <ResumeLink>
+              <span>Resume</span>
+              <span>Download the PDF</span>
+            </ResumeLink>
+          </li>
+          <li>
+            <button type="button" onClick={copyWeChat}>
+              <span>WeChat</span>
+              <span ref={wechat}>{WECHAT_ID}</span>
+              <span className={styles.copy} aria-live="polite">{copy}</span>
             </button>
-          </div>
-        </div>
-
-        {/* ── Right: form ── */}
-        <form className={styles.form} onSubmit={handleSubmit}>
-          <div className={styles.formRow}>
-            <div className={styles.field}>
-              <label htmlFor="contact-name" className={styles.label}>Name</label>
-              <input
-                className={styles.input}
-                type="text" id="contact-name" name="name" required
-                placeholder="Your name"
-                value={form.name} onChange={handleChange}
-              />
-            </div>
-            <div className={styles.field}>
-              <label htmlFor="contact-email" className={styles.label}>Email</label>
-              <input
-                className={styles.input}
-                type="email" id="contact-email" name="email" required
-                placeholder="your@email.com"
-                value={form.email} onChange={handleChange}
-              />
-            </div>
-          </div>
-          <div className={`${styles.field} ${styles.grow}`}>
-            <label htmlFor="contact-message" className={styles.label}>Message</label>
-            <textarea
-              className={styles.textarea}
-              id="contact-message" name="message" required rows={5}
-              placeholder="Tell me about your project..."
-              value={form.message} onChange={handleChange}
-            />
-          </div>
-          <button
-            type="submit"
-            className={styles.submit}
-            disabled={status === 'sending' || status === 'sent'}
-          >
-            {status === 'sending' ? 'Sending…'
-              : status === 'sent'    ? '✓ Message sent!'
-              : status === 'error'   ? 'Try again'
-              : 'Send Message →'}
-          </button>
-          {status === 'error' && (
-            <p className={styles.errorMsg}>Something went wrong. Email me directly.</p>
-          )}
-        </form>
-
+          </li>
+        </ul>
       </div>
+
+      <form className={styles.form} onSubmit={handleSubmit}>
+        <div className={styles.field}>
+          <label htmlFor="contact-name">Name</label>
+          <input type="text" id="contact-name" name="name" autoComplete="name" required value={form.name} onChange={handleChange} />
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="contact-email">Email</label>
+          <input type="email" id="contact-email" name="email" autoComplete="email" required value={form.email} onChange={handleChange} />
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="contact-message">Message</label>
+          <textarea id="contact-message" name="message" required rows={3} value={form.message} onChange={handleChange} />
+        </div>
+        <div className={styles.send}>
+          <button type="submit" className="btn" disabled={status === 'sending' || status === 'sent'}>
+            {status === 'sending' ? 'Sending…'
+              : status === 'sent' ? 'Message sent'
+              : status === 'error' ? 'Try again'
+              : 'Send message'}
+          </button>
+          <p className={styles.result} role="status">
+            {status === 'sent' && 'Thank you for writing.'}
+            {status === 'error' && 'Your message didn’t go through. Try again, or write to zhichenxuucf@gmail.com.'}
+          </p>
+        </div>
+      </form>
     </section>
   )
 }

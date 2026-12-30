@@ -1,0 +1,12 @@
+.light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s;
+  pointer-events: none;
+}
+.light canvas { width: 100%; height: 100%; }
+.light[data-lit] { opacity: 1; }
+
+/* On phones, and where the browser cannot draw it, the same light as a still picture */
+.light[data-lit='still'] { background: url('/light.webp') top right / cover; opacity: var(--glow); }
